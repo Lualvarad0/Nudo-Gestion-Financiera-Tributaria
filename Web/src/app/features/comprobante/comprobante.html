@@ -3,7 +3,7 @@
   {{ esIngreso() ? 'ingresos' : 'gastos' }}
 </a>
 
-@if (carga().error && !c()) {
+@if (carga().error && !c() && !carga().noEncontrado) {
   <app-mensaje-error class="mt-4 block" [mensaje]="carga().error" />
 } @else if (!c()) {
   <div class="card mt-4 h-64 animate-pulse bg-muted" aria-label="Cargando comprobante"></div>
