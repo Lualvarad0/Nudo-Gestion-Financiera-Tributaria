@@ -30,12 +30,14 @@
   --color-nav: var(--nav);
   --color-ink: var(--ink);
   --color-ink-fg: var(--ink-fg);
+  --color-ink-hover: var(--ink-hover);
   --color-deep: var(--deep);
   --color-deep-fg: var(--deep-fg);
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
   --color-brand-border: var(--brand-border);
   --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
   --color-primary: var(--primary);
   --color-primary-fg: var(--primary-fg);
   --color-primary-soft: var(--primary-soft);

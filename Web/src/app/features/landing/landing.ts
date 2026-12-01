@@ -8,6 +8,7 @@ import { LandingMovil } from './landing-movil';
 import { PlanesLanding } from './planes';
 import { PreguntasLanding } from './preguntas';
 import { RecorridoFactura } from './recorrido-factura';
+import { VistaAppEscritorio } from './vista-app-escritorio';
 
 /**
  * Landing pública. Explica una sola idea: reenvías tus facturas, Nudo las revisa con el SRI y sabes qué
@@ -19,6 +20,7 @@ import { RecorridoFactura } from './recorrido-factura';
   imports: [
     LandingMovil,
     RecorridoFactura,
+    VistaAppEscritorio,
     PlanesLanding,
     PreguntasLanding,
     RouterLink,

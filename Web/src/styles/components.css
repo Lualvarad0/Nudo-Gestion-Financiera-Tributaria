@@ -21,7 +21,7 @@
   }
   /* Se combinan con .btn: class="btn btn-primary" */
   .btn-primary {
-    @apply bg-ink text-ink-fg hover:brightness-110;
+    @apply bg-ink text-ink-fg hover:bg-ink-hover;
   }
   .btn-secondary {
     @apply border border-border bg-card text-fg hover:border-fg/30;
