@@ -1,7 +1,9 @@
-import { Directive, effect, inject, signal } from '@angular/core';
+import { computed, Directive, effect, inject, signal } from '@angular/core';
 import { Observable, Subscription } from 'rxjs';
 import { AuthService } from '@core/auth';
+import { PeriodoService } from '@core/comprobantes/services/periodo.service';
 import { CarteraService } from '@core/contabilidad/services/cartera.service';
+import { ejercicioTributario } from '@core/perfil';
 import { AvisosService } from '@core/ui';
 
 /** Acciones compartidas: permisos, espera y cancelación al cambiar de titular. */
@@ -12,6 +14,11 @@ export abstract class PaginaContable {
   protected readonly avisos = inject(AvisosService);
   protected readonly ocupado = signal(false);
   protected readonly recarga = signal(0);
+  /** Ejercicio fiscal con reglas cargadas más cercano al año de la barra superior. */
+  private readonly periodoDeTrabajo = inject(PeriodoService);
+  protected readonly ejercicio = computed(() =>
+    ejercicioTributario(this.periodoDeTrabajo.anio()),
+  );
   private accion?: Subscription;
   constructor() {
     effect((onCleanup) => {

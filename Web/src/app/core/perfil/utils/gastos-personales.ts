@@ -11,17 +11,38 @@ export function canastasPorCargas(cargas: number, enfermedadCatastrofica: boolea
   return 20;
 }
 
-/** Devuelve null si aún no hay canasta registrada para ese año. */
+/** Año de la canasta aplicable: la del propio año o, si aún no se publica, la última anterior. */
+function anioCanastaPara(anio: number): number | null {
+  const anteriores = Object.keys(CANASTA_ENERO)
+    .map(Number)
+    .filter((a) => a <= anio);
+  return anteriores.length ? Math.max(...anteriores) : null;
+}
+
+/**
+ * Tope de gastos personales del año. Si la canasta de enero aún no está publicada usa la del
+ * último año disponible y lo marca como provisional. Devuelve null para años anteriores a la
+ * primera canasta registrada.
+ */
 export function calcularTope(
   anio: number,
   cargas: number,
   enfermedadCatastrofica: boolean,
 ): TopeGastos | null {
-  const canasta = CANASTA_ENERO[anio];
-  if (canasta === undefined) return null;
+  const anioCanasta = anioCanastaPara(anio);
+  if (anioCanasta === null) return null;
+  const canasta = CANASTA_ENERO[anioCanasta]!;
   const canastas = canastasPorCargas(cargas, enfermedadCatastrofica);
   const tope = redondear(canasta * canastas);
-  return { anio, canasta, canastas, tope, rebajaMaxima: redondear(tope * PORCENTAJE_REBAJA) };
+  return {
+    anio,
+    canasta,
+    canastas,
+    tope,
+    rebajaMaxima: redondear(tope * PORCENTAJE_REBAJA),
+    anioCanasta,
+    provisional: anioCanasta !== anio,
+  };
 }
 
 export function rebajaEstimada(gastoDeducible: number, tope: TopeGastos): number {

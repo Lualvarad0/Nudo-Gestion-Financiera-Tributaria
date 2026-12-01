@@ -87,9 +87,10 @@ public class PreparacionTributariaService(AppDbContext db, ControlPeriodoService
             return new RubroGastoDto(categoria, total, parametros.Proyeccion.SingleOrDefault(p => p.Categoria == categoria)?.Importe ?? 0);
         }).ToList();
         var especial = parametros.BeneficioEspecial || u.EnfermedadCatastrofica || cargas.Any(c => c.Discapacidad || c.EnfermedadCatastrofica);
-        var canastas = ReglasTributarias.Canastas(cargas.Count, especial); var canasta = ReglasTributarias.Canasta * (parametros.Galapagos ? 1.803m : 1);
+        var reglas = ReglasTributarias.Para(anio); if (reglas.CanastaProvisional) pendientes.Add(reglas.Avisos().First());
+        var canastas = ReglasTributarias.Canastas(cargas.Count, especial); var canasta = reglas.Canasta * (parametros.Galapagos ? 1.803m : 1);
         var tope = ReglasTributarias.Dinero(canasta * canastas); var real = Math.Max(0, rubros.Sum(r => r.Real)); var proyectado = rubros.Sum(r => r.Proyectado);
-        return new(anio, ReglasTributarias.Version, cargas.Count, canasta, canastas, tope, real, proyectado, ReglasTributarias.Dinero(Math.Min(real, tope) * .18m), ReglasTributarias.Dinero(Math.Min(proyectado, tope) * .18m), rubros, pendientes);
+        return new(anio, reglas.Version, cargas.Count, canasta, canastas, tope, reglas.CanastaProvisional, real, proyectado, ReglasTributarias.Dinero(Math.Min(real, tope) * .18m), ReglasTributarias.Dinero(Math.Min(proyectado, tope) * .18m), rubros, pendientes);
     }
     public async Task<RentaPreparadaDto> RentaAsync(int uid, int anio, CancellationToken ct)
     {
@@ -118,7 +119,8 @@ public class PreparacionTributariaService(AppDbContext db, ControlPeriodoService
         });
         if (u.Regimen == RegimenTributario.General && documentosRimpe.Any()) pendientes.Add("Existen ingresos marcados RIMPE, aunque el perfil indica régimen general.");
         var baseGeneral = Math.Max(0, generales + p.SueldosGravados + p.OtrosIngresosGeneral - p.IessPersonal - gastos - p.OtrosGastosGeneral - p.Exoneraciones);
-        var impuestoGeneral = ReglasTributarias.ImpuestoGeneral(baseGeneral);
+        var reglas = ReglasTributarias.Para(anio); if (reglas.RentaProvisional) pendientes.Add(reglas.Avisos().Last());
+        var impuestoGeneral = reglas.ImpuestoGeneral(baseGeneral);
         var impuestoRimpe = rimpe is >= 0 and <= 300000 ? ReglasTributarias.ImpuestoRimpe(rimpe) : 0;
         if (rimpe < 0 || rimpe > 300000) pendientes.Add("Los ingresos RIMPE quedan fuera de los rangos soportados; revisa el régimen y los ajustes.");
         // La rebaja personal se aplica solamente a la renta general, nunca al impuesto RIMPE.
@@ -131,7 +133,7 @@ public class PreparacionTributariaService(AppDbContext db, ControlPeriodoService
         if (ret.Any(r => r.RevisadoEn == null)) pendientes.Add("Revisa las retenciones importadas antes de confirmar la preparación.");
         var retenido = ret.Where(r => r.Direccion == Direccion.Recibido && r.RevisadoEn.HasValue).Sum(r => r.Detalles.Where(d => d.CodigoImpuesto == "1").Sum(d => d.Valor)) + p.RetencionesSueldo;
         var saldo = impuestoGeneral + impuestoRimpe - rebaja - retenido - p.AnticiposRenta;
-        return new(anio, ReglasTributarias.Version, u.Regimen, docs.Where(c => c.Direccion == Direccion.Emitido).Sum(c => c.Subtotal * c.Signo), gastos, generales + p.SueldosGravados + p.OtrosIngresosGeneral,
+        return new(anio, reglas.Version, reglas.RentaProvisional, u.Regimen, docs.Where(c => c.Direccion == Direccion.Emitido).Sum(c => c.Subtotal * c.Signo), gastos, generales + p.SueldosGravados + p.OtrosIngresosGeneral,
             baseGeneral, rimpe, impuestoGeneral, impuestoRimpe, rebaja, retenido, p.AnticiposRenta, Math.Max(0, saldo), Math.Max(0, -saldo), gp, p, pendientes);
     }
     public async Task<IvaPreparadoDto> IvaAsync(int uid, int anio, int mes, int meses, CancellationToken ct)
@@ -172,7 +174,7 @@ public class PreparacionTributariaService(AppDbContext db, ControlPeriodoService
         var saldo = debito - aplicado - retenido;
         var perfilActual = await perfil.PerfilAsync(uid, ct);
         if (perfilActual.ConfirmadoEn == null) pendientes.Add("Confirma las obligaciones tributarias con el RUC antes de revisar la preparación.");
-        return new(anio, mes, meses, ReglasTributarias.Version, grupos.OrderBy(g => g.Key).Select(g => new TarifaIvaDto(NombreTarifa(g.Key), g.Value.VBase, g.Value.VIva, g.Value.CBase, g.Value.CIva)).ToList(),
+        return new(anio, mes, meses, ReglasTributarias.Para(anio).Version, grupos.OrderBy(g => g.Key).Select(g => new TarifaIvaDto(NombreTarifa(g.Key), g.Value.VBase, g.Value.VIva, g.Value.CBase, g.Value.CIva)).ToList(),
             debito, credito, aplicado, retenido, retIva, retRenta, Math.Max(0, saldo), Math.Max(0, -saldo), parametros, pendientes.Distinct().ToList());
     }
     public async Task<RentaRequest> ParametrosRenta(int uid, int anio, CancellationToken ct)

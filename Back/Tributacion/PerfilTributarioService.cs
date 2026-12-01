@@ -20,7 +20,7 @@ public class PerfilTributarioService(AppDbContext db, ControlPeriodoService cont
         ReglasTributarias.Anio(r.Anio); ImporteExacto(r.IngresosGravados);
         r = r with { Identificacion = r.Identificacion.Trim().ToUpperInvariant() };
         if (!Identificacion.EsCedulaOPasaporteValido(r.Identificacion)) throw new BusinessException("La cédula de la carga no es válida. Revisa los 10 dígitos.");
-        if (!r.DependenciaConfirmada || r.IngresosGravados > ReglasTributarias.Sbu) throw new BusinessException("Confirma la dependencia económica y que sus ingresos gravados anuales no superan un salario básico unificado.");
+        if (!r.DependenciaConfirmada || r.IngresosGravados > ReglasTributarias.Para(r.Anio).Sbu) throw new BusinessException("Confirma la dependencia económica y que sus ingresos gravados anuales no superan un salario básico unificado.");
         if (r.FechaNacimiento.Year < 1900 || r.FechaNacimiento > new DateOnly(r.Anio, 12, 31)) throw new BusinessException("Revisa la fecha de nacimiento.");
         if (r.Parentesco == ParentescoCarga.Hijo && r.Anio - r.FechaNacimiento.Year > 21 && !r.Discapacidad) throw new BusinessException("Los hijos mayores de 21 años necesitan la condición de discapacidad para registrarse como carga.");
         var u = await Db.Usuarios.SingleAsync(u => u.Id == uid, ct);
@@ -52,7 +52,9 @@ public class PerfilTributarioService(AppDbContext db, ControlPeriodoService cont
     public async Task GuardarPerfilAsync(int uid, PerfilObligacionesRequest r, CancellationToken ct)
     {
         await ExigirAccesoAsync(uid, ct);
-        if (r.Feriados.Any(f => f.Year is < 2026 or > 2027)) throw new BusinessException("Registra feriados de 2026 y 2027 para el calendario de este ejercicio.");
+        // Los vencimientos de un ejercicio llegan hasta el año siguiente (renta y anexo de gastos personales).
+        var (primero, ultimo) = (ReglasTributarias.Anios.Min(), ReglasTributarias.Anios.Max() + 1);
+        if (r.Feriados.Any(f => f.Year < primero || f.Year > ultimo)) throw new BusinessException($"Registra feriados entre {primero} y {ultimo} para el calendario de los ejercicios disponibles.");
         var u = await Db.Usuarios.SingleAsync(u => u.Id == uid, ct);
         if (r.Confirmado && (string.IsNullOrEmpty(u.Ruc) || !u.Regimen.HasValue)) throw new BusinessException("Completa tu RUC y régimen antes de confirmar las obligaciones.");
         await using var tx = await Control.AbrirAsync(uid, [], ct);

@@ -8,7 +8,7 @@
     >Período<select class="input" [(ngModel)]="meses" (ngModelChange)="periodo()">
       <option [ngValue]="1">Mes</option>
       <option [ngValue]="6">Semestre</option>
-      <option [ngValue]="12">Ejercicio completo 2026</option>
+      <option [ngValue]="12">Ejercicio completo {{ ejercicio() }}</option>
     </select></label
   ><label
     >Mes inicial<select class="input" [(ngModel)]="mes">

@@ -140,7 +140,15 @@
         <dd class="money font-semibold">{{ t.canastas }} × {{ t.canasta | dinero }}</dd>
       </div>
       <div>
-        <dt class="text-muted-fg">Tope de gastos {{ t.anio }}</dt>
+        <dt class="text-muted-fg">
+          Tope de gastos {{ t.anio }}
+          @if (t.provisional) {
+            <span
+              class="inline-block rounded-full bg-warning/15 px-2 py-0.5 text-xs font-medium text-warning"
+              >Provisional</span
+            >
+          }
+        </dt>
         <dd class="money font-semibold">{{ t.tope | dinero }}</dd>
       </div>
       <div>
@@ -149,8 +157,13 @@
       </div>
     </dl>
     <p class="mt-2 text-xs text-muted-fg">
-      Con la canasta familiar básica de enero de {{ t.anio }} (INEC). Verifica los valores finales
-      en el SRI antes de declarar.
+      @if (t.provisional) {
+        Provisional: usa la canasta familiar básica de enero de {{ t.anioCanasta }} (INEC) hasta que
+        se publique la de {{ t.anio }}.
+      } @else {
+        Con la canasta familiar básica de enero de {{ t.anio }} (INEC).
+      }
+      Verifica los valores finales en el SRI antes de declarar.
     </p>
   } @else {
     <p class="aviso-atencion mt-5">

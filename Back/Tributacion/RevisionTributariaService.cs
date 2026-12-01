@@ -22,7 +22,7 @@ public class RevisionTributariaService(AppDbContext db, ControlPeriodoService co
         decimal Valor(Direccion direccion, string impuesto) => ret.Where(r => r.Direccion == direccion && r.RevisadoEn.HasValue).Sum(r => r.Detalles.Where(d => d.CodigoImpuesto == impuesto).Sum(d => d.Valor));
         var pendientes = new List<string>(); if (ret.Any(r => r.RevisadoEn == null)) pendientes.Add("Hay retenciones pendientes de revisión.");
         if ((await perfil.PerfilAsync(uid, ct)).ConfirmadoEn == null) pendientes.Add("Confirma las obligaciones del RUC.");
-        return new(anio, mes, meses, ReglasTributarias.Version, Valor(Direccion.Emitido, "1"), Valor(Direccion.Emitido, "2"), Valor(Direccion.Recibido, "1"), Valor(Direccion.Recibido, "2"), pendientes);
+        return new(anio, mes, meses, ReglasTributarias.Para(anio).Version, Valor(Direccion.Emitido, "1"), Valor(Direccion.Emitido, "2"), Valor(Direccion.Recibido, "1"), Valor(Direccion.Recibido, "2"), pendientes);
     }
     public async Task<PreparacionAtsDto> AtsAsync(int uid, int anio, int mes, int meses, CancellationToken ct)
     {
@@ -35,7 +35,7 @@ public class RevisionTributariaService(AppDbContext db, ControlPeriodoService co
             if (string.IsNullOrEmpty(d.FormaPago)) pendientes.Add($"{d.Numero}: completa la forma de pago SRI.");
         }
         // La base revisable conserva documentos electrónicos; no se presenta como XML ATS oficial.
-        return new(anio, mes, meses, ReglasTributarias.Version, docs, pendientes);
+        return new(anio, mes, meses, ReglasTributarias.Para(anio).Version, docs, pendientes);
     }
     public async Task<object> VistaAsync(int uid, TipoPreparacion tipo, int anio, int mes, int meses, CancellationToken ct) => tipo switch {
         TipoPreparacion.Iva => await preparacion.IvaAsync(uid, anio, mes, meses, ct),

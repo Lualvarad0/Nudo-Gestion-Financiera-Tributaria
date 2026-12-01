@@ -42,15 +42,15 @@ export class DeclaracionesPagina extends PaginaContable {
   protected referencia = '';
   protected fechaPresentacion = hoyEcuador();
   protected readonly carga = cargar(
-    () => [this.tipo(), this.periodoMes(), this.periodoMeses(), this.recarga()],
+    () => [this.ejercicio(), this.tipo(), this.periodoMes(), this.periodoMeses(), this.recarga()],
     () =>
       forkJoin({
-        iva: this.api.iva(2026, this.periodoMes(), this.periodoMeses()),
-        renta: this.api.renta(2026),
-        documentos: this.api.documentos(2026, this.periodoMes(), this.periodoMeses()),
-        retenciones: this.api.retenciones(2026, this.periodoMes(), this.periodoMeses()),
-        ats: this.api.ats(2026, this.periodoMes(), this.periodoMeses()),
-        revisiones: this.api.revisiones(2026),
+        iva: this.api.iva(this.ejercicio(), this.periodoMes(), this.periodoMeses()),
+        renta: this.api.renta(this.ejercicio()),
+        documentos: this.api.documentos(this.ejercicio(), this.periodoMes(), this.periodoMeses()),
+        retenciones: this.api.retenciones(this.ejercicio(), this.periodoMes(), this.periodoMeses()),
+        ats: this.api.ats(this.ejercicio(), this.periodoMes(), this.periodoMeses()),
+        revisiones: this.api.revisiones(this.ejercicio()),
       }),
   );
   protected readonly pendientes = computed(() => {
@@ -80,7 +80,13 @@ export class DeclaracionesPagina extends PaginaContable {
   }
   protected revisar(): void {
     this.ejecutar(
-      this.api.revisar(this.tipo(), 2026, this.periodoMes(), this.periodoMeses(), this.confirmado),
+      this.api.revisar(
+        this.tipo(),
+        this.ejercicio(),
+        this.periodoMes(),
+        this.periodoMeses(),
+        this.confirmado,
+      ),
       'Preparación revisada; todavía no presentada al SRI.',
     );
   }

@@ -1,6 +1,6 @@
 <app-titulo
   linea1="Preparación"
-  linea2="tributaria 2026"
+  [linea2]="'tributaria ' + ejercicio()"
   subtitulo="Bases de tus documentos, ajustes con sustento y revisión antes de declarar."
 />
 <div class="flex gap-3 flex-wrap my-5 items-end">
@@ -34,8 +34,9 @@
   ><a routerLink="/exportaciones" class="btn btn-ghost">Exportar y entregar</a>
 </div>
 <p class="text-sm text-muted-fg mb-5">
-  Reglas EC-2026.1. Preparar o revisar aquí no envía declaraciones al SRI. Añade las operaciones
-  externas y revisa exenciones, proporcionalidad y requisitos que correspondan a tu caso.
+  Reglas {{ carga().datos?.iva?.version ?? 'del ejercicio ' + ejercicio() }}. Preparar o revisar
+  aquí no envía declaraciones al SRI. Añade las operaciones externas y revisa exenciones,
+  proporcionalidad y requisitos que correspondan a tu caso.
 </p>
 <app-error-carga [mensaje]="carga().error" />
 @if (carga().datos; as d) {
@@ -190,9 +191,7 @@
             class="input"
             maxlength="150"
             [(ngModel)]="referencia" /></label
-        ><label
-          >Fecha de presentación<app-selector-fecha [(ngModel)]="fechaPresentacion"
-        /></label>
+        ><label>Fecha de presentación<app-selector-fecha [(ngModel)]="fechaPresentacion" /></label>
       </div>
       <div class="overflow-x-auto">
         <table class="tabla w-full">

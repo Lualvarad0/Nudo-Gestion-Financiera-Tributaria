@@ -78,7 +78,7 @@ export class ParametrosIvaFormulario extends PaginaContable {
   }
   protected guardar(): void {
     this.ejecutar(
-      this.api.guardarIva(2026, this.mes(), this.meses(), this.valores()),
+      this.api.guardarIva(this.ejercicio(), this.mes(), this.meses(), this.valores()),
       'Ajustes de IVA actualizados.',
     );
   }
