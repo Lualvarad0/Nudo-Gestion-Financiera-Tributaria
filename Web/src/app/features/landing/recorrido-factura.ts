@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import {
-  LucideCheck,
   LucideHeartPulse,
   LucideLoader,
   LucideMail,
@@ -28,7 +27,7 @@ const MONTO = 24.8;
 @Component({
   selector: 'app-recorrido-factura',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Contador, LucideMail, LucideShieldCheck, LucideLoader, LucideCheck, LucideHeartPulse],
+  imports: [Contador, LucideMail, LucideShieldCheck, LucideLoader, LucideHeartPulse],
   template: `
     <div class="rounded-2xl border border-border bg-muted p-4">
       <!-- Escenario -->
