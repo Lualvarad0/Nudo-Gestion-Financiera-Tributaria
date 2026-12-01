@@ -3,7 +3,7 @@
     <app-landing-movil />
   } @else {
     <!-- Hero: qué hace Nudo, y la factura que lo demuestra -->
-    <div class="bg-card">
+    <div class="bg-[linear-gradient(to_bottom,var(--card)_72%,var(--bg)_72%)]">
       <nav
         class="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5"
         aria-label="Principal"
@@ -24,62 +24,71 @@
         </div>
       </nav>
 
-      <main
-        class="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pt-10 pb-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pt-16 lg:pb-24"
-      >
-        <div>
-          <p class="text-sm font-medium text-primary animate-aparecer">
-            Para personas con RUC en Ecuador
-          </p>
-          <h1
-            class="titular mt-4 text-5xl text-fg lg:text-[56px] animate-aparecer [animation-delay:80ms]"
+      <main class="mx-auto w-full max-w-6xl px-6 pt-14 text-center lg:pt-20">
+        <p
+          class="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-fg animate-aparecer"
+        >
+          <span class="size-1.5 rounded-full bg-brand"></span>
+          Para personas con RUC en Ecuador
+        </p>
+        <h1
+          class="titular mx-auto mt-6 max-w-4xl text-5xl text-fg lg:text-[64px] animate-aparecer [animation-delay:80ms]"
+        >
+          Reenvía tus facturas.<br />Nosotros hacemos las cuentas.
+        </h1>
+        <p
+          class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-fg animate-aparecer [animation-delay:160ms]"
+        >
+          {{ nombre }} verifica cada factura con el SRI, separa tus gastos de tus ingresos y te dice
+          cuánto puedes deducir en tu impuesto a la renta.
+        </p>
+        <div
+          class="mt-9 flex flex-wrap justify-center gap-3 animate-aparecer [animation-delay:240ms]"
+        >
+          <a routerLink="/registro" class="btn btn-primary min-h-12 px-7 text-[15px]"
+            >Crear mi cuenta gratis</a
           >
-            Reenvía tus facturas. Nosotros hacemos las cuentas.
-          </h1>
-          <p
-            class="mt-6 max-w-xl text-lg leading-relaxed text-muted-fg animate-aparecer [animation-delay:160ms]"
+          <a href="#como-funciona" class="btn btn-secondary min-h-12 px-7 text-[15px]"
+            >Cómo funciona</a
           >
-            {{ nombre }} verifica cada factura con el SRI, separa tus gastos de tus ingresos y te dice
-            cuánto puedes deducir en tu impuesto a la renta.
-          </p>
-          <div class="mt-8 flex flex-wrap gap-3 animate-aparecer [animation-delay:240ms]">
-            <a routerLink="/registro" class="btn btn-primary min-h-12 px-6 text-[15px]"
-              >Crear mi cuenta gratis</a
-            >
-            <a href="#como-funciona" class="btn btn-secondary min-h-12 px-6 text-[15px]"
-              >Cómo funciona</a
-            >
-          </div>
-          <p
-            class="mt-5 flex items-center gap-1.5 text-sm text-muted-fg animate-aparecer [animation-delay:240ms]"
-          >
-            <svg lucideLock class="size-4" aria-hidden="true"></svg>
-            Gratis, sin tarjeta. Nunca te pedimos tu clave del SRI.
-          </p>
         </div>
+        <p
+          class="mt-5 flex items-center justify-center gap-1.5 text-sm text-muted-fg animate-aparecer [animation-delay:240ms]"
+        >
+          <svg lucideLock class="size-4" aria-hidden="true"></svg>
+          El plan Personal es gratis y no pide tarjeta. Nunca te pedimos tu clave del SRI.
+        </p>
 
-        <div class="mx-auto w-full max-w-md animate-aparecer [--desde:24px] [animation-delay:320ms]">
-          <app-recorrido-factura />
+        <!-- La app, a la vista -->
+        <div
+          class="relative mx-auto mt-16 max-w-5xl animate-aparecer [--desde:32px] [animation-delay:360ms]"
+        >
+          <app-vista-app-escritorio />
         </div>
       </main>
     </div>
 
-    <!-- Cómo funciona: tres pasos -->
-    <section id="como-funciona" class="scroll-mt-6 border-y border-border px-6 py-24">
-      <div class="mx-auto max-w-6xl">
-        <h2 class="titular text-3xl text-fg md:text-4xl">Así funciona</h2>
-        <ol class="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-          @for (p of pasos; track p.titulo; let i = $index) {
-            <li>
-              <span
-                class="grid size-10 place-items-center rounded-full bg-primary-soft font-semibold text-primary"
-                >{{ i + 1 }}</span
-              >
-              <h3 class="mt-5 text-lg font-semibold text-fg">{{ p.titulo }}</h3>
-              <p class="mt-2 leading-relaxed text-muted-fg">{{ p.texto }}</p>
-            </li>
-          }
-        </ol>
+    <!-- Cómo funciona: tres pasos y la factura que los recorre -->
+    <section id="como-funciona" class="scroll-mt-6 border-b border-border px-6 py-24">
+      <div class="mx-auto grid max-w-6xl items-center gap-16 lg:grid-cols-[1fr_420px]">
+        <div>
+          <h2 class="titular text-3xl text-fg md:text-4xl">Así funciona</h2>
+          <ol class="mt-10 space-y-8">
+            @for (p of pasos; track p.titulo; let i = $index) {
+              <li class="flex gap-5">
+                <span
+                  class="grid size-10 shrink-0 place-items-center rounded-full border border-brand/40 bg-brand-soft font-semibold text-brand-ink"
+                  >{{ i + 1 }}</span
+                >
+                <div>
+                  <h3 class="text-lg font-semibold text-fg">{{ p.titulo }}</h3>
+                  <p class="mt-1 leading-relaxed text-muted-fg">{{ p.texto }}</p>
+                </div>
+              </li>
+            }
+          </ol>
+        </div>
+        <app-recorrido-factura />
       </div>
     </section>
 

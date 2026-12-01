@@ -12,7 +12,7 @@
 </header>
 
 <!-- Hero -->
-<section class="bg-card px-5 pt-6 pb-10">
+<section class="bg-[linear-gradient(to_bottom,var(--card)_62%,var(--bg)_62%)] px-5 pt-6 pb-10">
   <p class="text-xs font-medium text-primary animate-aparecer">Para personas con RUC en Ecuador</p>
   <h1 class="titular mt-3 text-[32px] text-fg animate-aparecer [animation-delay:60ms]">
     Reenvía tus facturas. Nosotros hacemos las cuentas.
@@ -27,12 +27,12 @@
     >
     <p class="mt-2.5 flex items-center justify-center gap-1.5 text-xs text-muted-fg">
       <svg lucideLock class="size-3.5" aria-hidden="true"></svg>
-      Sin tarjeta · Nunca te pedimos tu clave del SRI
+      Plan Personal gratis, sin tarjeta · Sin tu clave del SRI
     </p>
   </div>
 
-  <div class="mt-8 animate-aparecer [--desde:24px] [animation-delay:260ms]">
-    <app-recorrido-factura />
+  <div class="mt-10 animate-aparecer [--desde:24px] [animation-delay:260ms]">
+    <app-vista-app-movil />
   </div>
 </section>
 
@@ -44,7 +44,7 @@
     @for (p of pasos; track p.titulo; let i = $index) {
       <li class="relative flex gap-4 pb-7 last:pb-0">
         <span
-          class="z-10 grid size-8 shrink-0 place-items-center rounded-full bg-primary-soft text-sm font-semibold text-primary"
+          class="z-10 grid size-8 shrink-0 place-items-center rounded-full border border-brand/40 bg-brand-soft text-sm font-semibold text-brand-ink"
           >{{ i + 1 }}</span
         >
         <div class="pt-1">
@@ -59,7 +59,7 @@
 <!-- Planes -->
 <section id="planes" class="scroll-mt-16 border-t border-border bg-card px-5 py-10">
   <h2 class="titular text-2xl text-fg">Elige tu plan</h2>
-  <p class="mt-2 text-sm text-muted-fg">14 días gratis en los planes de pago.</p>
+  <p class="mt-2 text-sm text-muted-fg">Los planes de pago se pagan con tarjeta y tienen 14 días gratis.</p>
 
   <div class="mt-5 grid grid-cols-3 rounded-lg bg-muted p-1 text-sm" role="radiogroup" aria-label="Plan">
     @for (p of planes; track p.id) {
