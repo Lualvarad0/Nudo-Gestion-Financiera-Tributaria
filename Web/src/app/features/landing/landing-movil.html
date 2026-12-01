@@ -13,17 +13,12 @@
 
 <!-- Hero -->
 <section class="bg-card px-5 pt-6 pb-10">
-  <span
-    class="inline-flex items-center gap-1.5 rounded-md bg-primary-soft px-2 py-1 text-xs font-medium text-primary animate-aparecer"
-  >
-    <span class="size-1.5 rounded-full bg-primary"></span>
-    Para personas con RUC en Ecuador
-  </span>
-  <h1 class="titular mt-4 text-[32px] text-fg animate-aparecer [animation-delay:60ms]">
-    Tus facturas, gastos e impuestos del SRI, en un solo lugar
+  <p class="text-xs font-medium text-primary animate-aparecer">Para personas con RUC en Ecuador</p>
+  <h1 class="titular mt-3 text-[32px] text-fg animate-aparecer [animation-delay:60ms]">
+    Reenvía tus facturas. Nosotros hacemos las cuentas.
   </h1>
   <p class="mt-3 text-[15px] leading-relaxed text-muted-fg animate-aparecer [animation-delay:120ms]">
-    {{ nombre }} recibe tus facturas, las verifica con el SRI y te dice cuánto puedes deducir.
+    {{ nombre }} las verifica con el SRI y te dice cuánto puedes deducir.
   </p>
 
   <div class="mt-6 animate-aparecer [animation-delay:180ms]" #ctaHero>
@@ -41,68 +36,15 @@
   </div>
 </section>
 
-<!-- Qué hace: tarjetas deslizables -->
-<section class="py-10">
-  <div class="flex items-end justify-between px-5">
-    <h2 class="titular text-2xl text-fg">Qué hace por ti</h2>
-    <span class="text-xs text-muted-fg tabular-nums"
-      >{{ tarjetaActual() + 1 }} / {{ capacidades.length }}</span
-    >
-  </div>
-  <div
-    #carrusel
-    class="mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-    (scroll)="alDeslizar(carrusel)"
-  >
-    @for (c of capacidades; track c.titulo; let i = $index) {
-      <article
-        class="flex w-[78%] shrink-0 snap-start flex-col rounded-xl border border-border bg-card p-5"
-      >
-        <span class="grid size-11 place-items-center rounded-lg bg-primary-soft text-primary" aria-hidden="true">
-          @switch (c.icono) {
-            @case ('correo') {
-              <svg lucideMail class="size-5"></svg>
-            }
-            @case ('sri') {
-              <svg lucideShieldCheck class="size-5"></svg>
-            }
-            @case ('orden') {
-              <svg lucideChartPie class="size-5"></svg>
-            }
-            @default {
-              <svg lucideCalculator class="size-5"></svg>
-            }
-          }
-        </span>
-        <h3 class="mt-6 text-lg font-semibold text-fg">{{ c.titulo }}</h3>
-        <p class="mt-1.5 text-sm leading-relaxed text-muted-fg">{{ c.texto }}</p>
-        <span class="mt-auto pt-6 font-mono text-xs text-muted-fg">0{{ i + 1 }}</span>
-      </article>
-    }
-  </div>
-  <div class="mt-4 flex justify-center gap-1.5">
-    @for (c of capacidades; track c.titulo; let i = $index) {
-      <button
-        type="button"
-        class="h-1.5 rounded-full transition-all duration-300"
-        [class]="i === tarjetaActual() ? 'w-5 bg-primary' : 'w-1.5 bg-border'"
-        [attr.aria-label]="'Ver ' + c.titulo"
-        (click)="irATarjeta(i)"
-      ></button>
-    }
-  </div>
-</section>
-
-<!-- Cómo empiezas: línea de tiempo -->
-<section class="bg-card px-5 py-10">
-  <h2 class="titular text-2xl text-fg">Cómo empiezas</h2>
+<!-- Así funciona: línea de tiempo -->
+<section class="px-5 py-10">
+  <h2 class="titular text-2xl text-fg">Así funciona</h2>
   <ol class="relative mt-6">
     <span class="absolute top-3 bottom-3 left-[15px] w-px bg-border" aria-hidden="true"></span>
     @for (p of pasos; track p.titulo; let i = $index) {
       <li class="relative flex gap-4 pb-7 last:pb-0">
         <span
-          class="z-10 grid size-8 shrink-0 place-items-center rounded-full text-sm font-semibold"
-          [class]="i === 0 ? 'bg-primary text-primary-fg' : 'border border-border bg-card text-fg'"
+          class="z-10 grid size-8 shrink-0 place-items-center rounded-full bg-primary-soft text-sm font-semibold text-primary"
           >{{ i + 1 }}</span
         >
         <div class="pt-1">
@@ -114,148 +56,51 @@
   </ol>
 </section>
 
-<!-- Funciones según el plan -->
-<section class="px-5 py-10">
-  <h2 class="titular text-2xl text-fg">Todo lo que incluye</h2>
-  <div
-    class="mt-5 grid grid-cols-3 rounded-lg bg-muted p-1 text-sm"
-    role="tablist"
-    aria-label="Funciones por plan"
-  >
-    @for (p of planesFuncion; track p) {
-      <button
-        type="button"
-        role="tab"
-        class="min-h-9 rounded-md font-medium transition-colors"
-        [class]="planFuncion() === p ? 'bg-card text-fg shadow-sm' : 'text-muted-fg'"
-        [attr.aria-selected]="planFuncion() === p"
-        (click)="planFuncion.set(p)"
-      >
-        {{ etiquetaPlan[p] }}
-      </button>
-    }
-  </div>
-  <ul class="mt-4 divide-y divide-border rounded-xl border border-border bg-card" role="tabpanel">
-    @for (f of funcionesDelPlan(); track f.titulo) {
-      <li class="flex gap-3.5 p-4 animate-aparecer [--desde:6px] [animation-duration:300ms]">
-        <span class="mt-0.5 text-primary" aria-hidden="true">
-          @switch (f.icono) {
-            @case ('cuentas') {
-              <svg lucideWallet class="size-5"></svg>
-            }
-            @case ('factura') {
-              <svg lucideFileText class="size-5"></svg>
-            }
-            @case ('bancos') {
-              <svg lucideLandmark class="size-5"></svg>
-            }
-            @case ('cartera') {
-              <svg lucideUsers class="size-5"></svg>
-            }
-            @case ('ingresos') {
-              <svg lucideHandCoins class="size-5"></svg>
-            }
-            @case ('categorias') {
-              <svg lucideChartPie class="size-5"></svg>
-            }
-            @case ('tope') {
-              <svg lucideScale class="size-5"></svg>
-            }
-            @case ('iva') {
-              <svg lucideCalculator class="size-5"></svg>
-            }
-            @default {
-              <svg lucideCalendarCheck class="size-5"></svg>
-            }
-          }
-        </span>
-        <div>
-          <h3 class="text-[15px] font-semibold text-fg">{{ f.titulo }}</h3>
-          <p class="mt-0.5 text-sm leading-relaxed text-muted-fg">{{ f.texto }}</p>
-        </div>
-      </li>
-    }
-  </ul>
-  @if (planFuncion() !== 'Personal') {
-    <p class="mt-3 text-xs text-muted-fg">Incluye también todo lo de los planes anteriores.</p>
-  }
-</section>
-
-<!-- Tope deducible -->
-@if (tope; as t) {
-  <section class="mx-5 rounded-2xl bg-deep p-6 text-white">
-    <p class="text-sm text-white/70">Gastos personales {{ t.anio }}</p>
-    <p class="mt-2 text-[28px] leading-tight font-semibold tracking-tight">
-      Hasta {{ t.rebajaMaxima | dinero }}
-      <span class="block text-base font-normal text-white/70">menos en tu impuesto a la renta</span>
-    </p>
-    <div class="mt-5 h-1.5 overflow-hidden rounded-sm bg-white/15">
-      <div class="h-full w-[77%] bg-[var(--flow-ingreso)]"></div>
-    </div>
-    <p class="mt-2 text-xs text-white/60">
-      Deduces hasta {{ t.tope | dinero }} sin cargas familiares. {{ nombre }} te dice cuánto llevas.
-    </p>
-    <a
-      routerLink="/registro"
-      class="btn mt-5 min-h-11 w-full bg-white text-[var(--deep)] active:bg-white/90"
-      >Calcular mi rebaja</a
-    >
-  </section>
-}
-
 <!-- Planes -->
-<section id="planes" class="scroll-mt-16 px-5 py-10">
+<section id="planes" class="scroll-mt-16 border-t border-border bg-card px-5 py-10">
   <h2 class="titular text-2xl text-fg">Elige tu plan</h2>
-  <p class="mt-2 text-sm text-muted-fg">14 días gratis en los planes de pago. Cancela cuando quieras.</p>
+  <p class="mt-2 text-sm text-muted-fg">14 días gratis en los planes de pago.</p>
 
-  <div class="mt-5 flex gap-2 overflow-x-auto [scrollbar-width:none]" role="radiogroup" aria-label="Plan">
+  <div class="mt-5 grid grid-cols-3 rounded-lg bg-muted p-1 text-sm" role="radiogroup" aria-label="Plan">
     @for (p of planes; track p.id) {
       <button
         type="button"
         role="radio"
-        class="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border px-3.5 text-sm font-medium transition-colors"
-        [class]="
-          planElegido() === p.id
-            ? 'border-primary bg-primary-soft text-primary'
-            : 'border-border bg-card text-fg'
-        "
+        class="min-h-9 rounded-md font-medium transition-colors"
+        [class]="planElegido() === p.id ? 'bg-card text-fg shadow-sm' : 'text-muted-fg'"
         [attr.aria-checked]="planElegido() === p.id"
         (click)="elegirPlan(p.id)"
       >
         {{ p.nombre }}
-        @if (p.destacado) {
-          <span class="size-1.5 rounded-full bg-brand" aria-label="Recomendado"></span>
-        }
       </button>
     }
   </div>
 
-  <article class="mt-4 rounded-xl border border-border bg-card p-5">
+  <article class="mt-4 rounded-xl border border-border p-5">
     <div class="flex items-start justify-between gap-3">
-      <div>
-        <h3 class="font-semibold text-fg">{{ plan().nombre }}</h3>
-        <p class="mt-0.5 text-sm text-muted-fg">{{ plan().descripcion }}</p>
-      </div>
+      <p class="text-sm text-muted-fg">{{ plan().descripcion }}</p>
       @if (plan().destacado) {
-        <span class="rounded bg-brand px-1.5 py-0.5 text-xs font-medium text-brand-ink">Recomendado</span>
+        <span class="shrink-0 rounded bg-brand px-1.5 py-0.5 text-xs font-medium text-brand-ink"
+          >Recomendado</span
+        >
       }
     </div>
 
-    <div class="mt-5 flex items-end justify-between gap-3">
+    <div class="mt-4 flex items-end justify-between gap-3">
       <p>
         <span class="titular text-4xl text-fg tabular-nums">{{ precio() }}</span>
         <span class="ml-1 text-sm text-muted-fg">{{ periodo() }}</span>
       </p>
       @if (plan().periodo) {
         <div class="inline-flex rounded-md bg-muted p-0.5 text-xs" role="radiogroup" aria-label="Forma de pago">
-          @for (op of ['Mensual', 'Anual']; track op) {
+          @for (op of opcionesPago; track op) {
             <button
               type="button"
               role="radio"
               class="min-h-7 rounded px-2.5 font-medium"
               [class]="periodicidad() === op ? 'bg-card text-fg shadow-sm' : 'text-muted-fg'"
               [attr.aria-checked]="periodicidad() === op"
-              (click)="periodicidad.set($any(op))"
+              (click)="periodicidad.set(op)"
             >
               {{ op }}
             </button>
@@ -263,11 +108,6 @@
         </div>
       }
     </div>
-    @if (plan().equivalenteMensual && periodicidad() === 'Anual') {
-      <p class="mt-1 text-xs text-muted-fg">
-        Equivale a {{ plan().equivalenteMensual }} al mes · 1 mes gratis
-      </p>
-    }
 
     <ul class="mt-5 space-y-2.5 border-t border-border pt-5 text-sm">
       @for (b of beneficios(); track b) {
@@ -277,7 +117,7 @@
         </li>
       }
     </ul>
-    @if (plan().incluye.length > 5) {
+    @if (plan().incluye.length > 4) {
       <button
         type="button"
         class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary"
@@ -302,44 +142,12 @@
   </article>
 </section>
 
-<!-- Seguridad -->
-<section class="bg-card px-5 py-10">
-  <h2 class="titular text-2xl text-fg">Tus datos, bien cuidados</h2>
-  <ul class="mt-5 space-y-5">
-    @for (s of seguridad; track s.titulo; let i = $index) {
-      <li class="flex gap-3.5">
-        <span class="grid size-10 shrink-0 place-items-center rounded-lg estado-ok" aria-hidden="true">
-          @switch (i) {
-            @case (0) {
-              <svg lucideLock class="size-5"></svg>
-            }
-            @case (1) {
-              <svg lucideMail class="size-5"></svg>
-            }
-            @default {
-              <svg lucideShieldCheck class="size-5"></svg>
-            }
-          }
-        </span>
-        <div>
-          <h3 class="text-[15px] font-semibold text-fg">{{ s.titulo }}</h3>
-          <p class="mt-0.5 text-sm leading-relaxed text-muted-fg">{{ s.texto }}</p>
-        </div>
-      </li>
-    }
-  </ul>
-</section>
-
 <app-preguntas-landing />
 
 <!-- Pie -->
 <footer class="px-5 pt-8 pb-28 text-sm text-muted-fg">
   <app-marca [tamano]="24" />
   <p class="mt-3">© {{ anio }} {{ nombre }} · Hecho en Ecuador · No afiliado al SRI</p>
-  <div class="mt-3 flex gap-5">
-    <a routerLink="/login" class="text-fg">Iniciar sesión</a>
-    <a routerLink="/registro" class="text-fg">Crear cuenta</a>
-  </div>
   <div class="mt-5 border-t border-border pt-5"><app-credito /></div>
 </footer>
 
