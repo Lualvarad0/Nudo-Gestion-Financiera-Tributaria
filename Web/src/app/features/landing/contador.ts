@@ -10,7 +10,11 @@ import {
   untracked,
 } from '@angular/core';
 import { MONEDA } from '@core/utils';
-import { sinMovimiento } from './demo-datos';
+/** Reducir movimiento: preferencia del sistema o la elegida en Configuración. */
+const sinMovimiento = () =>
+  (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches) ||
+  document.documentElement.dataset['movimiento'] === 'reducido';
+
 /** Muestra un monto que sube o baja hasta su nuevo valor (sin animación si se pide reducir movimiento). */
 @Component({
   selector: 'app-contador',

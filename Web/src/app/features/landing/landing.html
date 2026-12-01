@@ -1,356 +1,100 @@
 <div class="tema-claro bg-bg font-body text-fg">
-  <!-- Hero: fondo claro, qué es Nudo en una frase y qué hace en cuatro puntos -->
-  <div class="relative flex flex-col bg-card pb-20">
-    <!-- Navbar -->
-    <nav
-      class="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5"
-      aria-label="Principal"
-    >
-      <div class="flex items-center gap-12">
-        <a routerLink="/" aria-label="Inicio"><app-marca [tamano]="28" /></a>
-        <div class="hidden items-center gap-7 text-sm text-muted-fg md:flex">
-          <a href="#como-funciona" class="transition-colors hover:text-fg">Cómo funciona</a>
-          <a href="#funciones" class="transition-colors hover:text-fg">Funciones</a>
-          <a href="#planes" class="transition-colors hover:text-fg">Planes</a>
-          <a href="#preguntas" class="transition-colors hover:text-fg">Preguntas</a>
+  @if (esMovil()) {
+    <app-landing-movil />
+  } @else {
+    <!-- Hero: qué hace Nudo, y la factura que lo demuestra -->
+    <div class="bg-card">
+      <nav
+        class="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5"
+        aria-label="Principal"
+      >
+        <div class="flex items-center gap-12">
+          <a routerLink="/" aria-label="Inicio"><app-marca [tamano]="28" /></a>
+          <div class="hidden items-center gap-7 text-sm text-muted-fg lg:flex">
+            <a href="#como-funciona" class="transition-colors hover:text-fg">Cómo funciona</a>
+            <a href="#planes" class="transition-colors hover:text-fg">Planes</a>
+            <a href="#preguntas" class="transition-colors hover:text-fg">Preguntas</a>
+          </div>
         </div>
-      </div>
-      <div class="hidden items-center gap-3 md:flex">
-        <a routerLink="/login" class="px-2 text-sm font-medium text-fg hover:text-primary"
-          >Iniciar sesión</a
-        >
-        <a routerLink="/registro" class="btn btn-primary min-h-9">Crear cuenta</a>
-      </div>
-      <button
-        type="button"
-        class="grid size-10 place-items-center rounded-lg md:hidden"
-        aria-label="Abrir menú"
-        [attr.aria-expanded]="menuAbierto()"
-        (click)="menuAbierto.set(true)"
-      >
-        <svg lucideMenu class="size-6" aria-hidden="true"></svg>
-      </button>
-    </nav>
-
-    @if (menuAbierto()) {
-      <div
-        class="fixed inset-0 z-50 flex flex-col bg-card px-6 py-5 text-fg animate-aparecer [--desde:-8px] [animation-duration:250ms] md:hidden"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Menú"
-      >
-        <div class="flex items-center justify-between">
-          <app-marca [tamano]="28" />
-          <button
-            type="button"
-            class="grid size-10 place-items-center rounded-lg"
-            aria-label="Cerrar menú"
-            (click)="menuAbierto.set(false)"
+        <div class="flex items-center gap-3">
+          <a routerLink="/login" class="px-2 text-sm font-medium text-fg hover:text-primary"
+            >Iniciar sesión</a
           >
-            <svg lucideX class="size-6" aria-hidden="true"></svg>
-          </button>
+          <a routerLink="/registro" class="btn btn-primary min-h-9">Crear cuenta</a>
         </div>
-        <div class="mt-12 flex flex-col gap-6 text-2xl font-medium" (click)="menuAbierto.set(false)">
-          <a href="#como-funciona">Cómo funciona</a>
-          <a href="#funciones">Funciones</a>
-          <a href="#planes">Planes</a>
-          <a href="#preguntas">Preguntas</a>
-        </div>
-        <div class="mt-auto flex flex-col gap-3 pb-6">
-          <a routerLink="/login" class="btn btn-secondary min-h-12">Iniciar sesión</a>
-          <a routerLink="/registro" class="btn btn-primary min-h-12">Crear cuenta</a>
-        </div>
-      </div>
-    }
+      </nav>
 
-    <main class="mx-auto w-full max-w-6xl px-6">
-      <div class="max-w-3xl pt-14 md:pt-20">
-        <p class="text-sm font-medium text-primary animate-aparecer">
-          Para personas con RUC en Ecuador
-        </p>
-        <h1
-          class="titular mt-4 text-4xl text-fg md:text-5xl lg:text-[56px] animate-aparecer [animation-delay:80ms]"
-        >
-          Tus facturas, gastos e impuestos del SRI, en un solo lugar
-        </h1>
-        <p
-          class="mt-6 max-w-2xl text-lg leading-relaxed text-muted-fg animate-aparecer [animation-delay:160ms]"
-        >
-          {{ nombre }} recibe las facturas que llegan a tu correo, las verifica con el SRI, separa lo
-          que ganas de lo que gastas y te dice cuánto puedes deducir en tu impuesto a la renta.
-          También emites tus propias facturas electrónicas.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3 animate-aparecer [animation-delay:240ms]">
-          <a routerLink="/registro" class="btn btn-primary min-h-11 px-5">Crear mi cuenta gratis</a>
-          <a href="#como-funciona" class="btn btn-secondary min-h-11 px-5">Ver cómo funciona</a>
-        </div>
-        <p class="mt-4 text-sm text-muted-fg animate-aparecer [animation-delay:240ms]">
-          Gratis para empezar, sin tarjeta. Nunca te pedimos tu clave del SRI.
-        </p>
-      </div>
-
-      <!-- Qué hace, en concreto -->
-      <ul
-        class="mt-16 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4 animate-aparecer [animation-delay:320ms]"
+      <main
+        class="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pt-10 pb-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pt-16 lg:pb-24"
       >
-        <li class="bg-card p-5">
-          <svg lucideMail class="size-5 text-primary" aria-hidden="true"></svg>
-          <p class="mt-3 font-semibold text-fg">Recibe tus facturas</p>
-          <p class="mt-1 text-sm leading-relaxed text-muted-fg">
-            Reenvíalas desde tu correo o sube el reporte del SRI.
+        <div>
+          <p class="text-sm font-medium text-primary animate-aparecer">
+            Para personas con RUC en Ecuador
           </p>
-        </li>
-        <li class="bg-card p-5">
-          <svg lucideShieldCheck class="size-5 text-primary" aria-hidden="true"></svg>
-          <p class="mt-3 font-semibold text-fg">Las verifica con el SRI</p>
-          <p class="mt-1 text-sm leading-relaxed text-muted-fg">
-            Cada comprobante se valida y se revisa que esté a tu nombre.
+          <h1
+            class="titular mt-4 text-5xl text-fg lg:text-[56px] animate-aparecer [animation-delay:80ms]"
+          >
+            Reenvía tus facturas. Nosotros hacemos las cuentas.
+          </h1>
+          <p
+            class="mt-6 max-w-xl text-lg leading-relaxed text-muted-fg animate-aparecer [animation-delay:160ms]"
+          >
+            {{ nombre }} verifica cada factura con el SRI, separa tus gastos de tus ingresos y te dice
+            cuánto puedes deducir en tu impuesto a la renta.
           </p>
-        </li>
-        <li class="bg-card p-5">
-          <svg lucideChartPie class="size-5 text-primary" aria-hidden="true"></svg>
-          <p class="mt-3 font-semibold text-fg">Ordena ingresos y gastos</p>
-          <p class="mt-1 text-sm leading-relaxed text-muted-fg">
-            Por mes y por categoría: vivienda, salud, educación y más.
-          </p>
-        </li>
-        <li class="bg-card p-5">
-          <svg lucideCalculator class="size-5 text-primary" aria-hidden="true"></svg>
-          <p class="mt-3 font-semibold text-fg">Calcula deducibles e IVA</p>
-          <p class="mt-1 text-sm leading-relaxed text-muted-fg">
-            Sabes cuánto te falta deducir y qué declarar cada mes.
-          </p>
-        </li>
-      </ul>
-
-      <!-- Demo interactiva del panel (datos ilustrativos) -->
-      <div class="mt-16 text-left animate-aparecer [--desde:24px] [animation-delay:400ms]">
-        <p class="mb-3 text-sm text-muted-fg">
-          Así se ve por dentro (datos de ejemplo, puedes hacer clic):
-        </p>
-        <div class="rounded-xl border border-border bg-muted p-2 shadow-dashboard md:p-3">
-          <app-demo-panel />
-        </div>
-      </div>
-    </main>
-  </div>
-
-  <!-- Cómo funciona -->
-  <section id="como-funciona" class="scroll-mt-6 px-6 py-24">
-    <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12">
-      <h2 class="titular text-3xl text-fg md:text-4xl lg:col-span-4">
-        Tres pasos y tu mes se ordena solo
-      </h2>
-      <ol class="lg:col-span-8">
-        @for (p of pasos; track p.titulo; let i = $index) {
-          <li class="grid grid-cols-[3rem_1fr] gap-4 border-t border-border py-6 last:border-b">
-            <span class="font-mono text-sm text-muted-fg">0{{ i + 1 }}</span>
-            <div>
-              <h3 class="font-semibold text-fg">{{ p.titulo }}</h3>
-              <p class="mt-1.5 max-w-xl leading-relaxed text-muted-fg">{{ p.texto }}</p>
-            </div>
-          </li>
-        }
-      </ol>
-    </div>
-  </section>
-
-  <!-- Flujo: de tu correo a tus resultados -->
-  <section id="flujo" class="bg-deep px-6 py-24 text-white">
-    <div class="mx-auto max-w-6xl">
-      <div class="grid gap-6 lg:grid-cols-12">
-        <h2 class="titular text-3xl text-white md:text-4xl lg:col-span-5">
-          Cada factura, un nudo en su lugar
-        </h2>
-        <p class="leading-relaxed text-white/70 lg:col-span-6 lg:col-start-7">
-          Como el khipu andino, donde cada nudo era un registro: lo que llega a tu correo y lo que
-          reporta el SRI se verifica, se anuda a tu mes y aparece ordenado en tus gastos, ingresos,
-          deducibles e IVA.
-        </p>
-      </div>
-      <div class="mt-14">
-        <app-flujo-facturas />
-      </div>
-    </div>
-  </section>
-
-  <!-- Funciones -->
-  <section id="funciones" class="scroll-mt-6 px-6 py-24">
-    <div class="mx-auto max-w-6xl">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <h2 class="titular max-w-xl text-3xl text-fg md:text-4xl">
-          Todo lo que pasa con tu RUC, en un lugar
-        </h2>
-        <p class="text-sm text-muted-fg">Cada plan incluye lo del anterior.</p>
-      </div>
-      <div class="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-        @for (f of funciones; track f.titulo) {
-          <article class="border-t border-border pt-5 pb-9">
-            <span class="text-primary" aria-hidden="true">
-              @switch (f.icono) {
-                @case ('cuentas') {
-                  <svg lucideWallet class="size-4"></svg>
-                }
-                @case ('factura') {
-                  <svg lucideFileText class="size-4"></svg>
-                }
-                @case ('bancos') {
-                  <svg lucideLandmark class="size-4"></svg>
-                }
-                @case ('cartera') {
-                  <svg lucideUsers class="size-4"></svg>
-                }
-                @case ('ingresos') {
-                  <svg lucideHandCoins class="size-4"></svg>
-                }
-                @case ('categorias') {
-                  <svg lucideChartPie class="size-4"></svg>
-                }
-                @case ('tope') {
-                  <svg lucideScale class="size-4"></svg>
-                }
-                @case ('iva') {
-                  <svg lucideCalculator class="size-4"></svg>
-                }
-                @case ('conciliacion') {
-                  <svg lucideCalendarCheck class="size-4"></svg>
-                }
-              }
-            </span>
-            <h3 class="mt-3 font-semibold text-fg">{{ f.titulo }}</h3>
-            <p class="mt-1.5 text-sm leading-relaxed text-muted-fg">{{ f.texto }}</p>
-            <p
-              class="mt-3 text-xs font-medium"
-              [class]="f.plan === 'Personal' ? 'text-success' : 'text-muted-fg'"
+          <div class="mt-8 flex flex-wrap gap-3 animate-aparecer [animation-delay:240ms]">
+            <a routerLink="/registro" class="btn btn-primary min-h-12 px-6 text-[15px]"
+              >Crear mi cuenta gratis</a
             >
-              {{ etiquetaPlan[f.plan] }}
-            </p>
-          </article>
-        }
-      </div>
-      <p class="text-sm text-muted-fg">
-        Próximamente: presentar la declaración de IVA (formulario 104).
-      </p>
-    </div>
-  </section>
-
-  <!-- Tope deducible -->
-  @if (tope; as t) {
-    <section class="border-t border-border px-6 py-24">
-      <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-12">
-        <div class="lg:col-span-6">
-          <h2 class="titular text-3xl text-fg md:text-4xl">No dejes dinero sobre la mesa</h2>
-          <p class="mt-5 max-w-lg leading-relaxed text-muted-fg">
-            Sin cargas familiares puedes deducir hasta {{ t.tope | dinero }} en gastos personales en
-            {{ t.anio }}: una rebaja de hasta {{ t.rebajaMaxima | dinero }} en tu impuesto a la
-            renta. Con cargas familiares, el tope sube. {{ nombre }} te dice cuánto llevas y cuánto
-            te falta.
-          </p>
-          <a routerLink="/registro" class="btn btn-primary mt-7 min-h-11 px-5">Calcular mi rebaja</a>
-        </div>
-        <div class="rounded-lg border border-border bg-card p-6 lg:col-span-6" aria-hidden="true">
-          <p class="text-sm text-muted-fg">Tope de gastos personales {{ t.anio }} · ejemplo</p>
-          <div class="mt-4 flex items-baseline justify-between text-sm">
-            <span
-              ><span class="text-2xl font-semibold tracking-tight text-fg tabular-nums"
-                >$4.430,00</span
-              ><span class="ml-1 text-muted-fg">de {{ t.tope | dinero }}</span></span
+            <a href="#como-funciona" class="btn btn-secondary min-h-12 px-6 text-[15px]"
+              >Cómo funciona</a
             >
-            <span class="font-medium text-fg tabular-nums">77 %</span>
           </div>
-          <div class="mt-3 h-2 overflow-hidden rounded-sm bg-muted">
-            <div class="h-full w-[77%] bg-primary"></div>
-          </div>
-          <dl class="mt-6 divide-y divide-border text-sm">
-            <div class="flex justify-between py-2.5">
-              <dt class="text-muted-fg">Vivienda</dt>
-              <dd class="font-medium text-fg tabular-nums">$2.700,00</dd>
-            </div>
-            <div class="flex justify-between py-2.5">
-              <dt class="text-muted-fg">Salud</dt>
-              <dd class="font-medium text-fg tabular-nums">$1.050,00</dd>
-            </div>
-            <div class="flex justify-between py-2.5">
-              <dt class="text-muted-fg">Alimentación</dt>
-              <dd class="font-medium text-fg tabular-nums">$680,00</dd>
-            </div>
-          </dl>
-          <p class="mt-4 border-l-2 border-warning pl-3 text-sm text-fg">
-            Te faltan {{ t.tope - 4430 | dinero }} para la rebaja máxima.
+          <p
+            class="mt-5 flex items-center gap-1.5 text-sm text-muted-fg animate-aparecer [animation-delay:240ms]"
+          >
+            <svg lucideLock class="size-4" aria-hidden="true"></svg>
+            Gratis, sin tarjeta. Nunca te pedimos tu clave del SRI.
           </p>
         </div>
+
+        <div class="mx-auto w-full max-w-md animate-aparecer [--desde:24px] [animation-delay:320ms]">
+          <app-recorrido-factura />
+        </div>
+      </main>
+    </div>
+
+    <!-- Cómo funciona: tres pasos -->
+    <section id="como-funciona" class="scroll-mt-6 border-y border-border px-6 py-24">
+      <div class="mx-auto max-w-6xl">
+        <h2 class="titular text-3xl text-fg md:text-4xl">Así funciona</h2>
+        <ol class="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+          @for (p of pasos; track p.titulo; let i = $index) {
+            <li>
+              <span
+                class="grid size-10 place-items-center rounded-full bg-primary-soft font-semibold text-primary"
+                >{{ i + 1 }}</span
+              >
+              <h3 class="mt-5 text-lg font-semibold text-fg">{{ p.titulo }}</h3>
+              <p class="mt-2 leading-relaxed text-muted-fg">{{ p.texto }}</p>
+            </li>
+          }
+        </ol>
       </div>
     </section>
+
+    <app-planes-landing />
+    <app-preguntas-landing />
+
+    <!-- Pie -->
+    <footer class="border-t border-border px-6 py-10">
+      <div
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-sm text-muted-fg"
+      >
+        <app-marca [tamano]="24" />
+        <p>© {{ anio }} {{ nombre }} · Hecho en Ecuador · No afiliado al SRI</p>
+        <app-credito />
+      </div>
+    </footer>
   }
-
-  <!-- Seguridad -->
-  <section id="seguridad" class="scroll-mt-6 bg-muted/60 px-6 py-24">
-    <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12">
-      <h2 class="titular text-3xl text-fg md:text-4xl lg:col-span-4">
-        Tus datos tributarios, bien cuidados
-      </h2>
-      <div class="grid gap-x-10 sm:grid-cols-3 lg:col-span-8">
-        @for (s of seguridad; track s.titulo; let i = $index) {
-          <article class="border-t border-fg/15 pt-5 pb-6">
-            <span class="text-success" aria-hidden="true">
-              @switch (i) {
-                @case (0) {
-                  <svg lucideLock class="size-4"></svg>
-                }
-                @case (1) {
-                  <svg lucideMail class="size-4"></svg>
-                }
-                @default {
-                  <svg lucideShieldCheck class="size-4"></svg>
-                }
-              }
-            </span>
-            <h3 class="mt-3 font-semibold text-fg">{{ s.titulo }}</h3>
-            <p class="mt-1.5 text-sm leading-relaxed text-muted-fg">{{ s.texto }}</p>
-          </article>
-        }
-      </div>
-    </div>
-  </section>
-
-  <app-planes-landing />
-  <app-preguntas-landing />
-
-  <!-- Llamado final -->
-  <section class="bg-deep px-6 py-20 text-white">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-8">
-      <div class="max-w-xl">
-        <h2 class="titular text-3xl md:text-4xl">Ordena tus cuentas este mes</h2>
-        <p class="mt-4 leading-relaxed text-white/70">
-          Empieza gratis anotando tus cuentas del mes. Cuando quieras que tus facturas lleguen
-          solas, pasa a Profesional y deja que {{ nombre }} haga el resto.
-        </p>
-      </div>
-      <div class="flex flex-wrap gap-3">
-        <a routerLink="/registro" class="btn btn-primary min-h-11 px-5">Crear mi cuenta</a>
-        <a
-          routerLink="/login"
-          class="btn min-h-11 border border-white/25 px-5 text-white hover:border-white/50"
-          >Iniciar sesión</a
-        >
-      </div>
-    </div>
-  </section>
-
-  <!-- Pie -->
-  <footer class="px-6 py-10">
-    <div
-      class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-sm text-muted-fg"
-    >
-      <app-marca [tamano]="24" />
-      <p>© {{ anio }} {{ nombre }} · Hecho en Ecuador · No afiliado al SRI</p>
-      <div class="flex gap-6">
-        <a routerLink="/login" class="hover:text-fg">Iniciar sesión</a>
-        <a routerLink="/registro" class="hover:text-fg">Crear cuenta</a>
-      </div>
-    </div>
-    <div class="mx-auto mt-6 max-w-6xl border-t border-border pt-6">
-      <app-credito />
-    </div>
-  </footer>
 </div>

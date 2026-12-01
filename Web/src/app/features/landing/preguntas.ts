@@ -10,34 +10,24 @@ import { LucidePlus } from '@lucide/angular';
 export class PreguntasLanding {
   protected readonly preguntas = [
     {
-      pregunta: '¿Necesito darles mi clave del SRI o de mi correo?',
+      pregunta: '¿Tengo que darles mi clave del SRI o de mi correo?',
       respuesta:
-        'No. Reenvías tus facturas a tu buzón de Nudo y cada una se verifica con el servicio público de autorización del SRI, que no requiere tu clave.',
-    },
-    {
-      pregunta: '¿Por qué no se descargan directamente del SRI con mi RUC?',
-      respuesta:
-        'El SRI no ofrece a otras aplicaciones una forma de leer la lista de tus comprobantes; solo permite verificarlos uno por uno. Por eso usamos el reenvío de tu correo, donde todo emisor está obligado a enviarte la factura, y el reporte mensual del SRI para conciliar.',
+        'No. Reenvías tus facturas a tu buzón de Nudo y cada una se verifica con el servicio público del SRI, que no pide tu clave.',
     },
     {
       pregunta: '¿Cuánto cuesta?',
       respuesta:
-        'El plan Personal es gratis: anotas tus cuentas del mes a mano, nos dices cuánto ganas y marcas el día en que pagas cada una. Subir tus facturas o traerlas del SRI es del plan Profesional, que cuesta $12 al mes + IVA (o $132 al año) e incluye la facturación electrónica; Contadores, $49 al mes + IVA (o $539 al año) para hasta 15 RUC. Los planes de pago tienen 14 días gratis y se pagan con tarjeta.',
+        'Personal es gratis. Profesional cuesta $12 al mes + IVA y Contadores $49 al mes + IVA, ambos con 14 días gratis.',
     },
     {
-      pregunta: '¿Qué pasa con las facturas que no llegan a mi correo?',
+      pregunta: '¿Y si una factura no llega a mi correo?',
       respuesta:
-        'Al cierre del mes descargas el reporte de comprobantes recibidos de SRI en Línea y lo subes: el sistema agrega las que faltan y no duplica las que ya tienes.',
+        'Al cierre del mes subes el reporte de comprobantes del SRI: Nudo agrega las que faltan sin duplicar las demás.',
     },
     {
-      pregunta: '¿Sirve si estoy en el RIMPE?',
+      pregunta: '¿Puedo emitir facturas?',
       respuesta:
-        'Sí. Registras tu régimen en el perfil y el resumen de ingresos, gastos y deducibles funciona igual.',
-    },
-    {
-      pregunta: '¿Puedo emitir facturas desde la plataforma?',
-      respuesta:
-        'Sí, con el plan Profesional: subes tu firma electrónica (.p12), creas la factura y Nudo la firma, la envía al SRI y te muestra su autorización. La declaración de IVA llega pronto.',
+        'Sí, con Profesional: subes tu firma electrónica y Nudo firma, envía al SRI y te muestra la autorización.',
     },
   ];
 }
