@@ -79,16 +79,14 @@
           <p
             class="mt-5 max-w-2xl text-base leading-relaxed text-muted-fg md:mt-6 md:text-lg animate-aparecer [animation-delay:160ms]"
           >
-            {{ nombre }} recibe las facturas que llegan a tu correo, las verifica con el SRI, separa lo
-            que ganas de lo que gastas y te dice cuánto puedes deducir en tu impuesto a la renta.
-            También emites tus propias facturas electrónicas.
+            {{ nombre }} recibe tus facturas, las verifica con el SRI y te dice cuánto puedes deducir.
           </p>
           <div class="mt-7 grid gap-3 sm:flex sm:flex-wrap md:mt-8 animate-aparecer [animation-delay:240ms]">
             <a routerLink="/registro" class="btn btn-primary min-h-11 px-5">Crear mi cuenta gratis</a>
             <a href="#como-funciona" class="btn btn-secondary min-h-11 px-5">Ver cómo funciona</a>
           </div>
           <p class="mt-4 text-sm text-muted-fg animate-aparecer [animation-delay:240ms]">
-            Gratis para empezar, sin tarjeta. Nunca te pedimos tu clave del SRI.
+            Gratis, sin tarjeta.
           </p>
         </div>
 
@@ -100,28 +98,28 @@
             <svg lucideMail class="size-5 text-primary" aria-hidden="true"></svg>
             <p class="mt-3 font-semibold text-fg">Recibe tus facturas</p>
             <p class="mt-1 text-sm leading-relaxed text-muted-fg">
-              Reenvíalas desde tu correo o sube el reporte del SRI.
+              Desde tu correo.
             </p>
           </li>
           <li class="bg-card p-5">
             <svg lucideShieldCheck class="size-5 text-primary" aria-hidden="true"></svg>
             <p class="mt-3 font-semibold text-fg">Las verifica con el SRI</p>
             <p class="mt-1 text-sm leading-relaxed text-muted-fg">
-              Cada comprobante se valida y se revisa que esté a tu nombre.
+              Una por una.
             </p>
           </li>
           <li class="bg-card p-5">
             <svg lucideChartPie class="size-5 text-primary" aria-hidden="true"></svg>
             <p class="mt-3 font-semibold text-fg">Ordena ingresos y gastos</p>
             <p class="mt-1 text-sm leading-relaxed text-muted-fg">
-              Por mes y por categoría: vivienda, salud, educación y más.
+              Por mes y categoría.
             </p>
           </li>
           <li class="bg-card p-5">
             <svg lucideCalculator class="size-5 text-primary" aria-hidden="true"></svg>
             <p class="mt-3 font-semibold text-fg">Calcula deducibles e IVA</p>
             <p class="mt-1 text-sm leading-relaxed text-muted-fg">
-              Sabes cuánto te falta deducir y qué declarar cada mes.
+              Listos para declarar.
             </p>
           </li>
         </ul>
@@ -129,7 +127,7 @@
         <!-- Demo interactiva del panel (datos ilustrativos) -->
         <div class="mt-16 hidden text-left md:block animate-aparecer [--desde:24px] [animation-delay:400ms]">
           <p class="mb-3 text-sm text-muted-fg">
-            Así se ve por dentro (datos de ejemplo, puedes hacer clic):
+            Así se ve por dentro · datos de ejemplo
           </p>
           <div class="rounded-xl border border-border bg-muted p-2 shadow-dashboard md:p-3">
             <app-demo-panel />
@@ -165,10 +163,8 @@
           <h2 class="titular text-3xl text-white md:text-4xl lg:col-span-5">
             Cada factura, un nudo en su lugar
           </h2>
-          <p class="leading-relaxed text-white/70 lg:col-span-6 lg:col-start-7">
-            Como el khipu andino, donde cada nudo era un registro: lo que llega a tu correo y lo que
-            reporta el SRI se verifica, se anuda a tu mes y aparece ordenado en tus gastos, ingresos,
-            deducibles e IVA.
+          <p class="text-white/70 lg:col-span-6 lg:col-start-7 lg:self-end">
+            Del correo al SRI, y de ahí a tus gastos, ingresos, deducibles e IVA.
           </p>
         </div>
         <div class="mt-14">
@@ -231,9 +227,7 @@
             </article>
           }
         </div>
-        <p class="text-sm text-muted-fg">
-          Próximamente: presentar la declaración de IVA (formulario 104).
-        </p>
+        
       </div>
     </section>
 
@@ -244,10 +238,7 @@
           <div class="lg:col-span-6">
             <h2 class="titular text-3xl text-fg md:text-4xl">No dejes dinero sobre la mesa</h2>
             <p class="mt-5 max-w-lg leading-relaxed text-muted-fg">
-              Sin cargas familiares puedes deducir hasta {{ t.tope | dinero }} en gastos personales en
-              {{ t.anio }}: una rebaja de hasta {{ t.rebajaMaxima | dinero }} en tu impuesto a la
-              renta. Con cargas familiares, el tope sube. {{ nombre }} te dice cuánto llevas y cuánto
-              te falta.
+              Hasta {{ t.rebajaMaxima | dinero }} menos en tu impuesto a la renta de {{ t.anio }}. Te decimos cuánto llevas.
             </p>
             <a routerLink="/registro" class="btn btn-primary mt-7 min-h-11 px-5">Calcular mi rebaja</a>
           </div>
@@ -325,8 +316,7 @@
         <div class="max-w-xl">
           <h2 class="titular text-3xl md:text-4xl">Ordena tus cuentas este mes</h2>
           <p class="mt-4 leading-relaxed text-white/70">
-            Empieza gratis anotando tus cuentas del mes. Cuando quieras que tus facturas lleguen
-            solas, pasa a Profesional y deja que {{ nombre }} haga el resto.
+            Empieza gratis. Pasa a Profesional cuando quieras.
           </p>
         </div>
         <div class="flex flex-wrap gap-3">
