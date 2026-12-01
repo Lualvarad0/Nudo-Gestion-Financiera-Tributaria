@@ -17,7 +17,7 @@ import {
 } from '@lucide/angular';
 import { ComprobantesService } from '@core/comprobantes';
 import { AvisosService } from '@core/ui';
-import { cargar } from '@core/http';
+import { cargar, mostrar404SiNoExiste } from '@core/http';
 import { descargarArchivo } from '@core/utils';
 import { MensajeError } from '@shared/components';
 import { ClasificacionComprobante } from './clasificacion-comprobante';
@@ -63,6 +63,10 @@ export class ComprobantePagina {
     () => this.c()?.tipoComprobante === 'Nota de crédito',
   );
   protected readonly esIngreso = computed(() => this.c()?.direccion === 'Emitido');
+
+  constructor() {
+    mostrar404SiNoExiste(this.carga);
+  }
 
   protected recargar(): void { this.recargas.update(n => n + 1); }
 

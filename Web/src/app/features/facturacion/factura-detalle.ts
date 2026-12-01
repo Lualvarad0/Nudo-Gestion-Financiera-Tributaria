@@ -12,7 +12,7 @@ import {
 } from '@lucide/angular';
 import { FORMAS_PAGO, TARIFAS_IVA, FacturaEmitida, FacturacionService } from '@core/facturacion';
 import { AvisosService } from '@core/ui';
-import { cargar } from '@core/http';
+import { cargar, mostrar404SiNoExiste } from '@core/http';
 import { descargarArchivo } from '@core/utils';
 import { ErrorCarga } from '@shared/components';
 import { DineroPipe, FechaCortaPipe } from '@shared/pipes';
@@ -71,6 +71,10 @@ export class FacturaDetalle {
   protected readonly mensajes = computed(() =>
     (this.factura()?.mensajes ?? '').split(' | ').filter(Boolean),
   );
+
+  constructor() {
+    mostrar404SiNoExiste(this.carga);
+  }
 
   protected tarifa(valor: string): string {
     return TARIFAS_IVA.find((t) => t.valor === valor)?.etiqueta ?? valor;
