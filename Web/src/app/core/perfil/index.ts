@@ -1,3 +1,4 @@
+export * from './constants/ejercicios';
 export * from './constants/gastos-personales';
 export * from './constants/perfil';
 export * from './models/cuenta-usuario.model';

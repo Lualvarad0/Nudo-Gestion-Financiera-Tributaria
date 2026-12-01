@@ -18,14 +18,13 @@ import { PaginaContable } from '../contabilidad/pagina-contable';
 })
 export class MiRucPagina extends PaginaContable {
   private readonly api = inject(TributacionService);
-  protected readonly anio = 2026;
   protected readonly perfil = cargar(
     () => this.recarga(),
     () => this.api.perfil(),
   );
   protected readonly calendario = cargar(
-    () => this.recarga(),
-    () => this.api.calendario(this.anio),
+    () => [this.ejercicio(), this.recarga()],
+    () => this.api.calendario(this.ejercicio()),
   );
   protected readonly frecuencias = ['Ninguna', 'Mensual', 'Semestral'];
   protected readonly form = inject(NonNullableFormBuilder).group({
@@ -60,7 +59,7 @@ export class MiRucPagina extends PaginaContable {
     if (this.form.invalid) return;
     const v = this.form.getRawValue();
     const feriados = v.feriados.split(/[\s,;]+/).filter(Boolean);
-    if (feriados.some((f) => !/^202[67]-\d{2}-\d{2}$/.test(f))) {
+    if (feriados.some((f) => !/^20\d{2}-\d{2}-\d{2}$/.test(f))) {
       this.avisos.error('Escribe cada feriado como AAAA-MM-DD.');
       return;
     }

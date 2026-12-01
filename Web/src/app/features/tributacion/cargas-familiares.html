@@ -1,9 +1,9 @@
 <section class="card p-5 space-y-4">
-  <h2 class="font-semibold">Cargas familiares del ejercicio 2026</h2>
+  <h2 class="font-semibold">Cargas familiares del ejercicio {{ ejercicio() }}</h2>
   <p class="text-sm text-muted-fg">
     Padres, cónyuge o pareja e hijos hasta el año en que cumplen 21 años, o con discapacidad de
-    cualquier edad. Verifica dependencia económica, ingresos anuales hasta USD 482 y uso exclusivo
-    por un contribuyente. Este registro local no sustituye el registro en el SRI.
+    cualquier edad. Verifica dependencia económica, ingresos anuales hasta USD {{ sbu() }} y uso
+    exclusivo por un contribuyente. Este registro local no sustituye el registro en el SRI.
   </p>
   <div class="overflow-x-auto">
     <table class="tabla w-full">
@@ -54,7 +54,8 @@
             maxlength="20"
             autocomplete="off"
             [attr.aria-invalid]="identificacionInvalida()"
-            aria-describedby="carga-identificacion-ayuda" />
+            aria-describedby="carga-identificacion-ayuda"
+          />
           <span
             id="carga-identificacion-ayuda"
             class="mt-1 block text-xs"
@@ -82,7 +83,7 @@
             class="input"
             type="number"
             min="0"
-            max="482"
+            [max]="sbu()"
             step="0.01"
             formControlName="ingresosGravados"
         /></label>

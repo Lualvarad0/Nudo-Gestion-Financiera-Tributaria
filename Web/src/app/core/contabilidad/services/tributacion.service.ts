@@ -51,6 +51,8 @@ export interface GastosPersonales {
   canasta: number;
   canastas: number;
   tope: number;
+  /** El INEC aún no publica la canasta de enero del año: el tope usa la del año anterior. */
+  canastaProvisional: boolean;
   real: number;
   proyectado: number;
   rebajaPotencial: number;
@@ -61,6 +63,8 @@ export interface GastosPersonales {
 export interface RentaPreparada {
   anio: number;
   version: string;
+  /** El SRI aún no publica la tabla del impuesto a la renta del año: se usa la anterior. */
+  tablaProvisional: boolean;
   regimen: string;
   ingresosFacturados: number;
   gastosNegocio: number;

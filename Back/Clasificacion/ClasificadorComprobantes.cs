@@ -30,8 +30,8 @@ public static class ClasificadorComprobantes
             return Resultado(c.Categoria, null, "Confirmada", "Categoría elegida por ti o aplicada por tu regla de proveedor.");
         if (c.TipoComprobante != TiposComprobante.Factura)
             return Resultado(null, null, "SinEvidencia", "Revisa la categoría del documento que modifica esta nota antes de clasificarla.");
-        if (c.FechaEmision.Year != 2026)
-            return Resultado(null, null, "SinEvidencia", "Las reglas disponibles corresponden a 2026. Revisa las condiciones del año de emisión.");
+        if (!Tributacion.ReglasTributarias.Anios.Contains(c.FechaEmision.Year))
+            return Resultado(null, null, "SinEvidencia", $"No hay reglas cargadas para {c.FechaEmision.Year}. Revisa las condiciones del año de emisión.");
         var detalles = c.Detalles.Where(d => d.Subtotal != 0).ToList();
         if (detalles.Count == 0) return Resultado(null, null, "SinEvidencia", "No hay detalle suficiente para proponer una categoría.");
         var coincidencias = detalles.Select(d => ReglasGastosPersonales.Coincidencias(d.Descripcion)).ToList();

@@ -33,21 +33,23 @@ export class ExportacionesPagina extends PaginaContable {
     if (this.ocupado()) return;
     this.ocupado.set(true);
     const clave = this.auth.claveDatos();
-    this.api.descargar(tipo, Number(this.mes), Number(this.meses), formato).subscribe({
-      next: (blob) => {
-        if (clave !== this.auth.claveDatos()) return;
-        this.ocupado.set(false);
-        descargarArchivo(
-          blob,
-          `${tipo}-2026-${String(this.mes).padStart(2, '0')}.${tipo === 'paquete' ? 'zip' : formato}`,
-        );
-      },
-      error: (e) => {
-        if (clave !== this.auth.claveDatos()) return;
-        this.ocupado.set(false);
-        this.avisos.error(e);
-      },
-    });
+    this.api
+      .descargar(tipo, this.ejercicio(), Number(this.mes), Number(this.meses), formato)
+      .subscribe({
+        next: (blob) => {
+          if (clave !== this.auth.claveDatos()) return;
+          this.ocupado.set(false);
+          descargarArchivo(
+            blob,
+            `${tipo}-${this.ejercicio()}-${String(this.mes).padStart(2, '0')}.${tipo === 'paquete' ? 'zip' : formato}`,
+          );
+        },
+        error: (e) => {
+          if (clave !== this.auth.claveDatos()) return;
+          this.ocupado.set(false);
+          this.avisos.error(e);
+        },
+      });
   }
   protected validar(event: Event): void {
     const input = event.target as HTMLInputElement;

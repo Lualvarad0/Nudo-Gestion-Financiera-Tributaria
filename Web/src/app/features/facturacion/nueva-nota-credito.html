@@ -1,5 +1,5 @@
 <a class="btn btn-ghost" routerLink="/facturacion">Volver a comprobantes</a><app-titulo linea1="Nota" linea2="de crédito" />
-<app-error-carga [mensaje]="carga().error" />
+<app-error-carga [mensaje]="carga().noEncontrado ? null : carga().error" />
 @if (carga().datos; as f) {
   <section class="card mt-5 p-5"><h2 class="font-semibold">Factura original {{ f.numero }}</h2><p class="mt-2 text-sm">{{ f.razonSocialComprador }} · total {{ f.total | dinero }}</p><p class="mt-2 text-sm text-muted-fg">Se conservarán cliente, precios, descuentos y tarifas de la factura original. El sistema comprueba cantidades e importes ya acreditados antes de emitir.</p>
     <label class="field-label mt-4" for="motivo-credito">Motivo</label><textarea id="motivo-credito" class="input" rows="3" maxlength="300" [formControl]="motivo"></textarea>

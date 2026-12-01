@@ -3,7 +3,7 @@ import { AuthService } from '@core/auth';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { catchError, map, Observable, of, scan, startWith, switchMap } from 'rxjs';
 import { Carga } from '../models/carga.model';
-import { mensajeDeError } from './errores';
+import { esNoEncontrado, mensajeDeError } from './errores';
 /**
  * Carga datos cada vez que cambia `clave` (p. ej. el mes seleccionado o un contador de recarga).
  * Conserva los datos anteriores mientras recarga para evitar parpadeos.
@@ -27,7 +27,12 @@ export function cargar<K, T>(
           catchError((e) =>
             of({
               usuarioId,
-              carga: { cargando: false, datos: null, error: mensajeDeError(e) } as Carga<T> | null,
+              carga: {
+                cargando: false,
+                datos: null,
+                error: mensajeDeError(e),
+                noEncontrado: esNoEncontrado(e),
+              } as Carga<T> | null,
             }),
           ),
           startWith({ usuarioId, carga: null as Carga<T> | null }),
@@ -40,7 +45,7 @@ export function cargar<K, T>(
             usuarioId: actual.usuarioId,
             carga:
               actual.carga === null
-                ? { ...anterior, cargando: true, error: null }
+                ? { ...anterior, cargando: true, error: null, noEncontrado: false }
                 : {
                     ...actual.carga,
                     datos: actual.carga.error ? anterior.datos : actual.carga.datos,

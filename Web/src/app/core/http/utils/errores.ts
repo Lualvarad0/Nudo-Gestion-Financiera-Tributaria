@@ -15,3 +15,11 @@ export function mensajeDeError(error: unknown): string {
   }
   return 'Ocurrió un error inesperado.';
 }
+
+/**
+ * Un registro que no existe o que no es de la cuenta (404 o 403). Se tratan igual para no revelar si el
+ * número pertenece a otra persona.
+ */
+export function esNoEncontrado(error: unknown): boolean {
+  return error instanceof HttpErrorResponse && (error.status === 404 || error.status === 403);
+}
