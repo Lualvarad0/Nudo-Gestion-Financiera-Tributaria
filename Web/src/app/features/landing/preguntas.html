@@ -1,13 +1,12 @@
 <!-- Preguntas -->
-<section id="preguntas" class="scroll-mt-6 bg-muted/50 px-6 py-20 md:px-12 lg:px-20">
-  <div class="mx-auto max-w-3xl">
-    <p class="text-sm font-medium text-primary">Preguntas frecuentes</p>
-    <h2 class="titular mt-3 text-4xl text-fg md:text-5xl">
-      Lo que <em class="italic">suelen preguntar</em>
+<section id="preguntas" class="scroll-mt-6 border-t border-border px-6 py-24">
+  <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12">
+    <h2 class="titular text-3xl text-fg md:text-4xl lg:col-span-4">
+      Lo que suelen preguntar
     </h2>
-    <div class="mt-10 divide-y divide-border rounded-2xl border border-border bg-card">
+    <div class="divide-y divide-border border-y border-border lg:col-span-8">
       @for (p of preguntas; track p.pregunta) {
-        <details class="group px-6 py-5">
+        <details class="group py-5">
           <summary
             class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-fg"
           >

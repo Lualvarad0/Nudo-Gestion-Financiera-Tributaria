@@ -8,7 +8,7 @@ import { MensajeError } from './mensaje-error';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
-      class="inline-flex rounded-full bg-muted p-1 text-sm"
+      class="inline-flex rounded-lg bg-muted p-1 text-sm"
       role="radiogroup"
       [attr.aria-label]="etiqueta()"
     >
@@ -16,7 +16,7 @@ import { MensajeError } from './mensaje-error';
         <button
           type="button"
           role="radio"
-          class="min-h-8 rounded-full px-3 font-medium transition-colors"
+          class="min-h-8 rounded-md px-3 font-medium transition-colors"
           [class]="
             o.valor === valor() ? 'bg-card text-fg shadow-sm' : 'text-muted-fg hover:text-fg'
           "

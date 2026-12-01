@@ -1,26 +1,25 @@
 <!-- Planes -->
-<section id="planes" class="scroll-mt-6 border-t border-border px-6 py-20 md:px-12 lg:px-20">
-  <div class="mx-auto max-w-5xl">
-    <p class="text-sm font-medium text-primary">Planes</p>
-    <h2 class="titular mt-3 max-w-2xl text-4xl text-fg md:text-5xl">
-      Empieza gratis, <em class="italic">crece cuando factures</em>
+<section id="planes" class="scroll-mt-6 border-t border-border px-6 py-24">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="titular max-w-2xl text-3xl text-fg md:text-4xl">
+      Empieza gratis, crece cuando factures
     </h2>
     <p class="mt-4 max-w-2xl text-muted-fg">{{ avisoLanzamiento }}</p>
 
     <!-- Mensual o anual -->
-    <div class="mt-8 inline-flex rounded-full border border-border bg-card p-1" role="radiogroup" aria-label="Forma de pago">
+    <div class="mt-8 inline-flex rounded-lg border border-border bg-card p-1" role="radiogroup" aria-label="Forma de pago">
       @for (op of opciones; track op) {
         <button
           type="button"
           role="radio"
-          class="inline-flex min-h-9 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors"
+          class="inline-flex min-h-9 items-center gap-2 rounded-md px-4 text-sm font-medium transition-colors"
           [class]="periodicidad() === op ? 'bg-ink text-ink-fg' : 'text-muted-fg hover:text-fg'"
           [attr.aria-checked]="periodicidad() === op"
           (click)="periodicidad.set(op)"
         >
           {{ op }}
           @if (op === 'Anual') {
-            <span class="rounded-full bg-brand px-2 py-0.5 text-xs text-brand-ink">1 mes gratis</span>
+            <span class="text-xs opacity-70">· 1 mes gratis</span>
           }
         </button>
       }
@@ -29,20 +28,22 @@
     <div class="mt-8 grid gap-5 lg:grid-cols-3">
       @for (p of planes; track p.id) {
         <article
-          class="relative flex flex-col rounded-2xl border p-6"
+          class="relative flex flex-col rounded-lg border p-6"
           [class]="
-            p.destacado ? 'border-ink bg-ink text-ink-fg shadow-dashboard' : 'border-border bg-card'
+            p.destacado ? 'border-ink bg-ink text-ink-fg' : 'border-border bg-card'
           "
         >
-          @if (p.destacado) {
-            <span class="pildora absolute -top-3 left-6 bg-brand text-brand-ink">Recomendado</span>
-          }
-          <h3 class="font-semibold">{{ p.nombre }}</h3>
+          <h3 class="flex items-center justify-between font-semibold">
+            {{ p.nombre }}
+            @if (p.destacado) {
+              <span class="rounded bg-brand px-1.5 py-0.5 text-xs font-medium text-brand-ink">Recomendado</span>
+            }
+          </h3>
           <p class="mt-1 text-sm" [class]="p.destacado ? 'text-white/70' : 'text-muted-fg'">
             {{ p.descripcion }}
           </p>
           <p class="mt-6">
-            <span class="titular text-5xl">{{ precio(p) }}</span>
+            <span class="titular text-4xl tabular-nums">{{ precio(p) }}</span>
             <span class="ml-1 text-sm" [class]="p.destacado ? 'text-white/70' : 'text-muted-fg'">{{
               periodo(p)
             }}</span>
@@ -63,7 +64,7 @@
                 <svg
                   lucideCheck
                   class="mt-0.5 size-4 shrink-0"
-                  [class]="p.destacado ? 'text-brand' : 'text-success'"
+                  [class]="p.destacado ? 'text-white' : 'text-success'"
                   aria-hidden="true"
                 ></svg>
                 {{ i }}
@@ -74,7 +75,7 @@
                 class="flex items-start gap-2"
                 [class]="p.destacado ? 'text-white/70' : 'text-muted-fg'"
               >
-                <svg lucideSparkles class="mt-0.5 size-4 shrink-0" aria-hidden="true"></svg> {{ i }}
+                <span class="mt-2 size-1.5 shrink-0 rounded-full bg-current opacity-60" aria-hidden="true"></span> {{ i }}
                 <span class="text-xs">· pronto</span>
               </li>
             }

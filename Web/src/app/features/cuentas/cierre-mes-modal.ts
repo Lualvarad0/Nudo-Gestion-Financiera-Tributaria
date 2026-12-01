@@ -80,7 +80,7 @@ interface Respuesta {
                   <legend class="sr-only">¿Qué pasó con {{ p.cuenta.nombre }}?</legend>
                   @for (op of opciones; track op.valor) {
                     <label
-                      class="flex min-h-9 cursor-pointer items-center gap-2 rounded-full border px-3 text-sm transition-colors"
+                      class="flex min-h-9 cursor-pointer items-center gap-2 rounded-md border px-3 text-sm transition-colors"
                       [class]="respuestas()[i].accion === op.valor ? 'border-accent bg-primary-soft' : 'border-border hover:bg-muted'"
                     >
                       <input

@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import { DatePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import {
-  LucideArrowLeft,
   LucideBan,
   LucideCircleAlert,
   LucideDownload,
@@ -31,7 +30,6 @@ import { AuthService } from '@core/auth';
     ErrorCarga,
     EstadoFacturaPildora,
     FacturaDocumento,
-    LucideArrowLeft,
     LucideDownload,
     LucideRefreshCw,
     LucideLoader,

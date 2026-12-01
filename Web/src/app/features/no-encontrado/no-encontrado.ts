@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Location } from '@angular/common';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
-import { LucideArrowLeft, LucideHouse } from '@lucide/angular';
+import { LucideHouse } from '@lucide/angular';
 import { AuthService } from '@core/auth';
 import { EstadoNoEncontrado, SugerenciaNoEncontrado } from '@core/http';
 import { Marca } from '@shared/components';
@@ -17,7 +17,7 @@ import { Marca } from '@shared/components';
 @Component({
   selector: 'app-no-encontrado',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Marca, LucideHouse, LucideArrowLeft],
+  imports: [RouterLink, Marca, LucideHouse],
   styleUrl: './no-encontrado.css',
   templateUrl: './no-encontrado.html',
 })

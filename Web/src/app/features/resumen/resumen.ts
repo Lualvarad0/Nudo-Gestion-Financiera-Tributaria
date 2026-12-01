@@ -4,7 +4,6 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { DecimalPipe, SlicePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import {
-  LucideArrowRight,
   LucideCircleCheck,
   LucideFileUp,
   LucideIdCard,
@@ -53,7 +52,6 @@ import { DineroPipe, FechaCortaPipe } from '@shared/pipes';
     LucideScale,
     LucideReceipt,
     LucideMail,
-    LucideArrowRight,
   ],
   templateUrl: './resumen.html',
 })

@@ -13,18 +13,18 @@
 
 @layer components {
   .card {
-    @apply rounded-xl border border-border bg-card shadow-card;
+    @apply rounded-lg border border-border bg-card;
   }
 
   .btn {
-    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
   }
   /* Se combinan con .btn: class="btn btn-primary" */
   .btn-primary {
-    @apply bg-ink text-ink-fg hover:opacity-90;
+    @apply bg-ink text-ink-fg hover:brightness-110;
   }
   .btn-secondary {
-    @apply border border-border bg-card text-fg hover:bg-muted;
+    @apply border border-border bg-card text-fg hover:border-fg/30;
   }
   .btn-ghost {
     @apply text-muted-fg hover:bg-muted hover:text-fg;
@@ -54,9 +54,9 @@
     @apply font-semibold tracking-tight tabular-nums;
   }
 
-  /* Titulares con Instrument Serif. */
+  /* Titulares: misma familia que el texto, semibold y apretados. Sin cursivas decorativas. */
   .titular {
-    @apply font-display leading-[0.95] font-normal tracking-tight;
+    @apply font-display leading-[1.1] font-semibold tracking-[-0.02em];
   }
 
   .aviso-atencion {
@@ -71,14 +71,14 @@
 
   /* Estado en píldora (Pendiente / Verificado). */
   .pildora {
-    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium;
+    @apply inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs font-medium;
   }
 
   .field-label {
     @apply mb-1.5 block text-sm font-medium text-fg;
   }
   .input {
-    @apply block min-h-10 w-full rounded-lg border border-border bg-card px-3 text-sm text-fg placeholder:text-muted-fg transition-colors duration-150 focus:border-ring focus:outline-none focus:ring-3 focus:ring-ring/15;
+    @apply block min-h-10 w-full rounded-lg border border-border bg-card px-3 text-sm text-fg placeholder:text-muted-fg transition-colors duration-150 focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20;
   }
   .field-error {
     @apply mt-1.5 text-sm text-danger;
@@ -123,7 +123,7 @@
     @apply bg-warning-soft text-warning;
   }
   .tabla-encabezado {
-    @apply hidden bg-muted/60 text-left text-xs font-medium tracking-wide text-muted-fg uppercase md:table-header-group;
+    @apply hidden border-b border-border text-left text-xs font-medium text-muted-fg md:table-header-group;
   }
   .tabla-celda-fecha {
     @apply order-3 text-xs text-muted-fg md:px-5 md:py-3 md:text-sm md:text-fg;
@@ -132,7 +132,7 @@
     @apply w-full text-left text-sm;
   }
   .tabla th {
-    @apply bg-muted/60 px-3 py-3 text-xs font-medium text-muted-fg;
+    @apply border-b border-border px-3 py-2.5 text-xs font-medium text-muted-fg;
   }
   .tabla td {
     @apply border-b border-border px-3 py-3 align-top;

@@ -2,13 +2,13 @@
 
 <!-- Tres secciones: quién eres, cómo funciona tu cuenta y cómo se ve en este dispositivo. -->
 <nav class="mt-6 max-w-3xl overflow-x-auto" aria-label="Secciones de configuración">
-  <ul class="inline-flex min-w-full gap-1 rounded-full bg-muted p-1 text-sm sm:min-w-0">
+  <ul class="inline-flex min-w-full gap-1 rounded-lg bg-muted p-1 text-sm sm:min-w-0">
     @for (s of secciones; track s.id) {
       <li class="flex-1 sm:flex-none">
         <a
           routerLink="/configuracion"
           [queryParams]="{ seccion: s.id }"
-          class="flex min-h-9 items-center justify-center gap-2 rounded-full px-4 font-medium whitespace-nowrap transition-colors"
+          class="flex min-h-9 items-center justify-center gap-2 rounded-md px-4 font-medium whitespace-nowrap transition-colors"
           [class]="actual() === s.id ? 'bg-card text-fg shadow-sm' : 'text-muted-fg hover:text-fg'"
           [attr.aria-current]="actual() === s.id ? 'page' : null"
         >

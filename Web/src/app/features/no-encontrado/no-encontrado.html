@@ -51,7 +51,7 @@
 
     <p class="pildora mt-6 bg-brand/15 px-3 text-brand">Error 404</p>
     <h1 class="titular mt-4 text-4xl text-balance sm:text-6xl">
-      Esta página se nos <em class="text-brand italic">enredó</em>
+      Esta página se nos <span class="text-brand">enredó</span>
     </h1>
     <p class="mt-4 max-w-md text-muted-fg text-pretty">
       La página que buscas no existe o cambió de lugar. Te ayudamos a retomar el hilo.
@@ -69,7 +69,6 @@
       </a>
       @if (puedeVolver) {
         <button type="button" class="btn btn-secondary" (click)="volver()">
-          <svg lucideArrowLeft class="size-4" aria-hidden="true"></svg>
           Volver atrás
         </button>
       }

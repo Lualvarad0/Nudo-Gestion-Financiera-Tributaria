@@ -9,7 +9,6 @@ import {
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import {
-  LucideArrowLeft,
   LucideDownload,
   LucideLoader,
   LucideTrash,
@@ -33,7 +32,6 @@ import { DineroPipe, FechaCortaPipe } from '@shared/pipes';
     FechaCortaPipe,
     ClasificacionComprobante,
     PartidasClasificacion,
-    LucideArrowLeft,
     LucideDownload,
     LucideTrash,
     LucideLoader,

@@ -3,7 +3,6 @@ import { PreguntasLanding } from './preguntas';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
-  LucideArrowRight,
   LucideCalculator,
   LucideCalendarCheck,
   LucideChartPie,
@@ -39,7 +38,6 @@ import { FlujoFacturas } from './flujo-facturas';
     DemoPanel,
     FlujoFacturas,
     DineroPipe,
-    LucideArrowRight,
     LucideMail,
     LucideHandCoins,
     LucideChartPie,
