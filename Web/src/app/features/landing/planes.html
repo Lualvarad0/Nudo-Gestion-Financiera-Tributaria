@@ -4,7 +4,7 @@
     <h2 class="titular max-w-2xl text-3xl text-fg md:text-4xl">
       Empieza gratis, crece cuando factures
     </h2>
-    <p class="mt-4 max-w-2xl text-muted-fg">{{ avisoLanzamiento }}</p>
+    <p class="mt-4 max-w-2xl text-muted-fg">14 días gratis en los planes de pago. Cancela cuando quieras.</p>
 
     <!-- Mensual o anual -->
     <div class="mt-8 inline-flex rounded-lg border border-border bg-card p-1" role="radiogroup" aria-label="Forma de pago">
@@ -61,7 +61,7 @@
           </p>
 
           <ul class="mt-6 flex-1 space-y-2.5 text-sm">
-            @for (i of p.incluye; track i) {
+            @for (i of p.incluye.length > 6 ? p.incluye.slice(0, 5) : p.incluye; track i) {
               <li class="flex items-start gap-2">
                 <svg
                   lucideCheck
@@ -72,13 +72,9 @@
                 {{ i }}
               </li>
             }
-            @for (i of p.pronto; track i) {
-              <li
-                class="flex items-start gap-2"
-                [class]="p.destacado ? 'text-white/70' : 'text-muted-fg'"
-              >
-                <span class="mt-2 size-1.5 shrink-0 rounded-full bg-current opacity-60" aria-hidden="true"></span> {{ i }}
-                <span class="text-xs">· pronto</span>
+            @if (p.incluye.length > 6) {
+              <li class="pl-6 text-xs" [class]="p.destacado ? 'text-white/70' : 'text-muted-fg'">
+                y {{ p.incluye.length - 5 }} más
               </li>
             }
           </ul>
