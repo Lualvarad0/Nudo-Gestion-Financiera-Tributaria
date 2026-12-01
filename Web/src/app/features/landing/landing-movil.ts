@@ -16,7 +16,7 @@ import { NOMBRE_APP } from '@core/ui';
 import { Credito, Marca } from '@shared/components';
 import { PASOS_LANDING } from './landing-datos';
 import { PreguntasLanding } from './preguntas';
-import { RecorridoFactura } from './recorrido-factura';
+import { VistaAppMovil } from './vista-app-movil';
 
 /**
  * Landing para teléfonos: una experiencia propia con barra fija, la factura que muestra lo que hace
@@ -30,7 +30,7 @@ import { RecorridoFactura } from './recorrido-factura';
     RouterLink,
     Marca,
     Credito,
-    RecorridoFactura,
+    VistaAppMovil,
     PreguntasLanding,
     LucideLock,
     LucideCheck,
