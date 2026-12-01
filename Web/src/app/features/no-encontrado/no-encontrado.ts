@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { Location } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
-import { LucideArrowLeft, LucideHouse } from '@lucide/angular';
+import { LucideHouse } from '@lucide/angular';
 import { AuthService } from '@core/auth';
 import { Marca } from '@shared/components';
 
@@ -18,7 +18,7 @@ interface Sugerencia {
 @Component({
   selector: 'app-no-encontrado',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Marca, LucideHouse, LucideArrowLeft],
+  imports: [RouterLink, Marca, LucideHouse],
   styleUrl: './no-encontrado.css',
   templateUrl: './no-encontrado.html',
 })

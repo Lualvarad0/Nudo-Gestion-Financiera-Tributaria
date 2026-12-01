@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LucideCheck, LucideSparkles } from '@lucide/angular';
+import { LucideCheck } from '@lucide/angular';
 import { AVISO_LANZAMIENTO, Periodicidad, Plan, PLANES } from '@core/suscripcion';
 @Component({
   selector: 'app-planes-landing',
   host: { class: 'block' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, LucideCheck, LucideSparkles],
+  imports: [RouterLink, LucideCheck],
   templateUrl: './planes.html',
 })
 export class PlanesLanding {

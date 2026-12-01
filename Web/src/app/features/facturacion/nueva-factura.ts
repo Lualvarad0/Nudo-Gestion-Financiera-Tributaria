@@ -6,7 +6,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
-import { LucideArrowLeft, LucideLoader, LucideSend, LucideTriangleAlert } from '@lucide/angular';
+import { LucideLoader, LucideSend, LucideTriangleAlert } from '@lucide/angular';
 import { FORMAS_PAGO, LineaEditable, FacturacionService } from '@core/facturacion';
 import { AvisosService } from '@core/ui';
 import { ComprobantesService } from '@core/comprobantes';
@@ -24,7 +24,6 @@ import { DineroPipe } from '@shared/pipes';
     RouterLink,
     Titulo,
     DineroPipe,
-    LucideArrowLeft,
     LucideSend,
     LucideLoader,
     LucideTriangleAlert,

@@ -37,7 +37,7 @@
       <strong class="text-fg">Completa tu perfil tributario.</strong>
       <span class="text-muted-fg">
         Registra tu RUC y régimen para separar tus ingresos de tus gastos y validar que tus facturas
-        estén a tu nombre. →</span
+        estén a tu nombre. </span
       >
     </span>
   </a>
@@ -59,7 +59,7 @@
   <!-- Primer uso -->
   <section class="card mt-6 p-6 sm:p-10">
     <h2 class="titular text-3xl">
-      Trae tus facturas de <em class="italic">{{ estado.periodo.anio() }}</em>
+      Trae tus facturas de {{ estado.periodo.anio() }}
     </h2>
     <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted-fg">
       Activa tu buzón: reenvía ahí tus facturas y Nudo las trae solas, las verifica con el SRI y
@@ -170,7 +170,7 @@
                 >{{ m.sinCategoria }}
                 {{ m.sinCategoria === 1 ? 'gasto sin categoría' : 'gastos sin categoría' }}.</strong
               >
-              <span class="text-muted-fg"> Asígnales una para que cuenten como deducibles →</span>
+              <span class="text-muted-fg"> Asígnales una para que cuenten como deducibles </span>
             </span>
           </a>
         }
@@ -192,7 +192,7 @@
                 nombre.</strong
               >
               <span class="text-muted-fg">
-                Solo puedes deducirlas si son de tus cargas familiares →</span
+                Solo puedes deducirlas si son de tus cargas familiares </span
               >
             </span>
           </a>
@@ -346,7 +346,7 @@
             routerLink="/gastos"
             class="inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
           >
-            Ver todo <svg lucideArrowRight class="size-3.5" aria-hidden="true"></svg>
+            Ver todo
           </a>
         </div>
         @if (estado.recientes().length) {

@@ -70,7 +70,7 @@
           [attr.data-vista]="s.vista"
           (click)="ir(s.vista)"
           [attr.aria-pressed]="vista() === s.vista"
-          class="shrink-0 cursor-pointer rounded-full px-3 py-1 transition-colors"
+          class="shrink-0 cursor-pointer rounded-md px-3 py-1 transition-colors"
           [class]="vista() === s.vista ? 'bg-ink text-ink-fg' : 'text-muted-fg hover:bg-muted'"
         >
           {{ s.nombre }}
@@ -85,14 +85,14 @@
           <div class="animate-aparecer [--desde:8px]">
             <div class="flex flex-wrap items-end justify-between gap-2">
               <div>
-                <p class="titular text-2xl">Resumen de <em class="italic">{{ mes.nombre }}</em></p>
+                <p class="titular text-2xl">Resumen de {{ mes.nombre }}</p>
                 <p class="mt-0.5 text-muted-fg">Tus ingresos, gastos y balance del período seleccionado.</p>
               </div>
               <div class="flex items-center gap-1.5">
                 <span class="pildora hidden border border-border bg-card px-2 py-1 text-[10px] text-muted-fg sm:inline-flex">
                   <svg lucideMail class="size-3" aria-hidden="true"></svg> Buzón: hace 2 min
                 </span>
-                <button type="button" (click)="ir('importar')" class="inline-flex cursor-pointer items-center gap-1 rounded-full bg-ink px-3 py-1.5 font-medium text-ink-fg">
+                <button type="button" (click)="ir('importar')" class="inline-flex cursor-pointer items-center gap-1 rounded-md bg-ink px-3 py-1.5 font-medium text-ink-fg">
                   <svg lucideFileUp class="size-3" aria-hidden="true"></svg> Traer facturas
                 </button>
               </div>
@@ -216,7 +216,7 @@
 
         @case ('cuentas') {
           <div class="animate-aparecer [--desde:8px]">
-            <p class="titular text-2xl">Mis <em class="italic">cuentas</em></p>
+            <p class="titular text-2xl">Mis cuentas</p>
             <p class="mt-0.5 text-muted-fg">
               Anota tus cuentas de Octubre {{ mes.anio }}, marca el día en que pagas cada una y mira cuánto te queda de lo que ganas.
             </p>
@@ -286,7 +286,7 @@
 
         @case ('importar') {
           <div class="animate-aparecer [--desde:8px]">
-            <p class="titular text-2xl">Trae tus <em class="italic">facturas</em></p>
+            <p class="titular text-2xl">Trae tus facturas</p>
             <p class="mt-0.5 text-muted-fg">
               Tus facturas llegan solas desde tu correo y cada una se verifica con el SRI. Con tu RUC sabemos cuáles son ingresos y cuáles gastos.
             </p>
@@ -347,7 +347,7 @@
           <div class="animate-aparecer [--desde:8px]">
             <div class="flex flex-wrap items-end justify-between gap-2">
               <div>
-                <p class="titular text-2xl">Ingresos de <em class="italic">octubre {{ mes.anio }}</em></p>
+                <p class="titular text-2xl">Ingresos de octubre {{ mes.anio }}</p>
                 <p class="mt-0.5 text-muted-fg">Facturas que emitiste, verificadas con el SRI.</p>
               </div>
             </div>
@@ -381,7 +381,7 @@
 
         @case ('gastos') {
           <div class="animate-aparecer [--desde:8px]">
-            <p class="titular text-2xl">Gastos de <em class="italic">octubre {{ mes.anio }}</em></p>
+            <p class="titular text-2xl">Gastos de octubre {{ mes.anio }}</p>
             <p class="mt-0.5 text-muted-fg">Comprobantes que recibiste. Al cambiar la categoría, se aplica a todos los comprobantes del proveedor.</p>
             <div class="mt-3 flex flex-wrap items-center gap-2">
               <div class="flex min-w-40 flex-1 items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1.5 text-muted-fg">

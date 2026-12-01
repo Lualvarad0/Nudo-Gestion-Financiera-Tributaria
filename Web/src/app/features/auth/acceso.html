@@ -1,13 +1,4 @@
 <div class="relative flex min-h-dvh flex-col bg-bg px-4 py-6 sm:px-8">
-  <div class="fondo-puntos pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <span
-      class="absolute -top-32 -left-24 size-[420px] animate-deriva rounded-full bg-brand/15 blur-[90px]"
-    ></span>
-    <span
-      class="absolute -right-24 -bottom-32 size-[380px] animate-deriva rounded-full bg-success/10 blur-[90px] [animation-delay:-9s]"
-    ></span>
-  </div>
-
   <a routerLink="/" class="relative self-start" aria-label="Ir a la página de inicio">
     <app-marca [tamano]="30" />
   </a>
@@ -39,14 +30,6 @@
       class="absolute inset-y-0 left-1/2 z-10 hidden w-1/2 overflow-hidden bg-ink text-white transition-transform duration-700 ease-[cubic-bezier(0.7,0,0.3,1)] sm:block"
       [class]="modo() === 'registro' ? '-translate-x-full' : 'translate-x-0'"
     >
-      <span
-        class="absolute -top-20 -right-20 size-72 animate-deriva rounded-full bg-brand/45 blur-[80px]"
-        aria-hidden="true"
-      ></span>
-      <span
-        class="absolute -bottom-24 -left-16 size-64 animate-deriva rounded-full bg-success/25 blur-[80px] [animation-delay:-8s]"
-        aria-hidden="true"
-      ></span>
 
       <div class="relative flex h-full flex-col justify-between p-8 lg:p-10">
         <p class="pildora self-start border border-white/15 bg-white/5 text-white/80">
@@ -67,14 +50,14 @@
               [inert]="modo() !== p.modo"
             >
               <h2 class="titular text-4xl text-white">
-                {{ p.titulo }} <em class="italic">{{ p.enfasis }}</em>
+                {{ p.titulo }} {{ p.enfasis }}
               </h2>
               <p class="mt-3 max-w-xs text-sm leading-relaxed text-white/65">{{ p.texto }}</p>
               <a
                 [routerLink]="p.ruta"
                 class="btn mt-6 min-h-11 self-start border border-white/30 px-6 text-white hover:bg-white/10"
               >
-                {{ p.boton }} <svg lucideArrowRight class="size-4" aria-hidden="true"></svg>
+                {{ p.boton }}
               </a>
             </div>
           }

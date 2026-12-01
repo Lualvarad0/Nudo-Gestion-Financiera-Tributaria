@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LucideArrowRight, LucideCircleCheck, LucideShieldCheck } from '@lucide/angular';
+import { LucideCircleCheck, LucideShieldCheck } from '@lucide/angular';
 import { ModoAcceso } from '@core/auth';
 import { Credito, Marca } from '@shared/components';
 import { FormularioAcceso } from './formulario-acceso';
@@ -17,7 +17,6 @@ import { FormularioAcceso } from './formulario-acceso';
     FormularioAcceso,
     Marca,
     Credito,
-    LucideArrowRight,
     LucideCircleCheck,
     LucideShieldCheck,
   ],

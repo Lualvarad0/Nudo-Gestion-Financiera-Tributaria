@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
-  LucideArrowLeft,
   LucideLoader,
   LucidePencil,
   LucidePlus,
@@ -30,7 +29,6 @@ const VACIO: ServicioBorrador = { codigo: '', descripcion: '', precioUnitario: 0
     Titulo,
     ErrorCarga,
     DineroPipe,
-    LucideArrowLeft,
     LucidePlus,
     LucidePencil,
     LucideTrash2,

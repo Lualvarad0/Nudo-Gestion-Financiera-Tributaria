@@ -1,17 +1,18 @@
 @theme inline {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Instrument Serif', Georgia, serif;
-  /* Landing: Manrope en navegación, Cabin en botones y etiquetas. */
-  --font-ui: 'Manrope', ui-sans-serif, system-ui, sans-serif;
-  --font-boton: 'Cabin', ui-sans-serif, system-ui, sans-serif;
+  /* Una sola familia: Plex Sans para texto, titulares y botones; Plex Mono para cifras técnicas. */
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-ui: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-boton: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.625rem;
-  --radius-xl: 0.875rem;
-  --radius-2xl: 1rem;
+  /* Radios contenidos: esquinas firmes, sin tarjetas "globo". */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.75rem;
 
   --color-logo-bg: var(--logo-bg);
   --color-logo-fg: var(--logo-fg);
@@ -29,6 +30,8 @@
   --color-nav: var(--nav);
   --color-ink: var(--ink);
   --color-ink-fg: var(--ink-fg);
+  --color-deep: var(--deep);
+  --color-deep-fg: var(--deep-fg);
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
   --color-brand-border: var(--brand-border);

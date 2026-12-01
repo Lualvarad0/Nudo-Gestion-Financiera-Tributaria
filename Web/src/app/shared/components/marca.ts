@@ -74,15 +74,15 @@ export class Credito {
   protected readonly autoria = AUTORIA;
 }
 
-/** Titular de página en Instrument Serif; la segunda parte va en itálica. */
+/** Titular de página: una línea sobria en Plex Sans semibold. */
 @Component({
   selector: 'app-titulo',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div class="min-w-0">
-        <h1 class="titular text-[clamp(34px,4.6vw,48px)] text-fg">
-          {{ linea1() }} <em class="italic">{{ linea2() }}</em>
+        <h1 class="titular text-[clamp(24px,2.6vw,30px)] text-fg">
+          {{ linea1() }} {{ linea2() }}
         </h1>
         @if (subtitulo()) {
           <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted-fg">{{ subtitulo() }}</p>
