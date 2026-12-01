@@ -1,5 +1,6 @@
 import { PlanesLanding } from './planes';
 import { PreguntasLanding } from './preguntas';
+import { RecorridoFactura } from './recorrido-factura';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
@@ -30,6 +31,7 @@ import { FlujoFacturas } from './flujo-facturas';
   selector: 'app-landing',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    RecorridoFactura,
     PlanesLanding,
     PreguntasLanding,
     RouterLink,
