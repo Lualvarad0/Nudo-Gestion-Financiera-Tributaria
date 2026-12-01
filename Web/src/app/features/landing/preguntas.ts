@@ -17,7 +17,7 @@ export class PreguntasLanding {
     {
       pregunta: '¿Cuánto cuesta?',
       respuesta:
-        'Personal es gratis. Profesional cuesta $12 al mes + IVA y Contadores $49 al mes + IVA, ambos con 14 días gratis.',
+        'Personal es gratis y no pide tarjeta. Profesional cuesta $12 al mes + IVA y Contadores $49 al mes + IVA: se pagan con tarjeta y tienen 14 días gratis antes del primer cobro.',
     },
     {
       pregunta: '¿Y si una factura no llega a mi correo?',
