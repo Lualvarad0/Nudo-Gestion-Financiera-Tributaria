@@ -13,12 +13,13 @@ export class ExportacionesService {
   private readonly url = `${environment.apiUrl}/contabilidad/exportaciones`;
   descargar(
     tipo: 'comprobantes' | 'balance' | 'paquete',
+    anio: number,
     mes: number,
     meses: number,
     formato = 'xlsx',
   ) {
     return this.http.get(`${this.url}/${tipo}`, {
-      params: { anio: 2026, mes, meses, formato },
+      params: { anio, mes, meses, formato },
       responseType: 'blob',
     });
   }

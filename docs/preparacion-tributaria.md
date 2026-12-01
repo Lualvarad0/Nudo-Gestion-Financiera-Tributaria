@@ -1,6 +1,18 @@
 # Preparación tributaria y entrega al contador
 
-Implementación del ejercicio **2026**, reglas `EC-2026.1`. No reutiliza sus tablas para otros años. La preparación utiliza comprobantes del ambiente de producción; la importación ya no incorpora comprobantes autorizados de pruebas a los registros tributarios.
+Ejercicios **2026** (reglas `EC-2026.1`) y **2027** (reglas `EC-2027.0`, con valores provisionales). Los parámetros por año viven en `ReglasTributarias.Para(anio)` (`Back/Tributacion/ReglasTributarias.cs`); un año sin reglas cargadas se rechaza. En el frontend, `EJERCICIOS_TRIBUTARIOS`, `SBU` y `CANASTA_ENERO` (`Web/src/app/core/perfil/constants/`) deben coincidir con el backend, y las pantallas de tributación usan el año de la barra superior ajustado al ejercicio disponible más cercano.
+
+### Valores provisionales
+
+Si la entidad oficial aún no publica un valor del año, se repite el del año anterior y se marca como **provisional**: la preparación lo muestra como pendiente, la pantalla de gastos personales y el resumen lo etiquetan, y no se puede confirmar la revisión anual ni registrar su presentación hasta cargar el valor oficial. Al cargarlo, quitar la marca y subir la versión (`EC-2027.0` → `EC-2027.1`) para que las revisiones previas queden desactualizadas.
+
+| Parámetro 2027 | Valor | Estado al 30-11-2026 |
+| --- | --- | --- |
+| SBU | USD 500 | Oficial: Decreto Ejecutivo 538 del 23-11-2026 |
+| Canasta familiar básica de enero 2027 (INEC) | USD 821,80 (la de 2026) | **Provisional**: el INEC la publica a inicios de febrero de 2027 |
+| Tabla del impuesto a la renta 2027 (SRI) | Tabla 2026 | **Provisional**: el SRI la publica por resolución a fines de diciembre (art. 36 LRTI, ajuste por IPC a noviembre) |
+| Tabla RIMPE emprendedor | Sin cambios | Fijada en la LRTI, no se indexa por año |
+| Feriados | Los registra el usuario | Se aceptan fechas de 2026 a 2028 (los vencimientos de renta y AGP 2027 caen en 2028) | La preparación utiliza comprobantes del ambiente de producción; la importación ya no incorpora comprobantes autorizados de pruebas a los registros tributarios.
 
 ## Obligaciones y calendario
 
@@ -22,11 +34,11 @@ No incorpora operaciones que no estén registradas: importaciones, documentos f�
 
 ## Renta y gastos personales
 
-Tabla progresiva general 2026 y tabla RIMPE. RIMPE usa cobros y retenciones vinculados, netos de impuestos, más ajustes de ingresos percibidos externos. Separa esos ingresos de los del régimen general y no deduce costos RIMPE ni aplica rebaja personal a su impuesto. Para personas naturales, se añaden sueldos gravados, IESS personal, retenciones del formulario 107, ingresos/costos externos, exoneraciones y anticipos con sustento. Las sociedades disponen de libros y bases exportables; esta liquidación de renta de persona natural **bloquea su revisión como declaración de sociedad** y requiere conciliación fiscal específica.
+Tabla progresiva general del ejercicio (2027 provisional con la de 2026) y tabla RIMPE. RIMPE usa cobros y retenciones vinculados, netos de impuestos, más ajustes de ingresos percibidos externos. Separa esos ingresos de los del régimen general y no deduce costos RIMPE ni aplica rebaja personal a su impuesto. Para personas naturales, se añaden sueldos gravados, IESS personal, retenciones del formulario 107, ingresos/costos externos, exoneraciones y anticipos con sustento. Las sociedades disponen de libros y bases exportables; esta liquidación de renta de persona natural **bloquea su revisión como declaración de sociedad** y requiere conciliación fiscal específica.
 
-Cargas identificadas por año, parentesco, nacimiento, ingresos y condición acreditada. Valida hijos hasta el año de cumplir 21 (sin límite de edad si hay discapacidad), dependencia confirmada e ingresos anuales hasta SBU 2026 de USD 482. El usuario declara uso exclusivo; no revela ni consulta cargas de otras cuentas y no sustituye su registro en SRI. El número orientativo del perfil se sincroniza al añadir/quitar cargas del ejercicio.
+Cargas identificadas por año, parentesco, nacimiento, ingresos y condición acreditada. Valida hijos hasta el año de cumplir 21 (sin límite de edad si hay discapacidad), dependencia confirmada e ingresos anuales hasta un SBU del ejercicio (USD 482 en 2026; USD 500 en 2027). El usuario declara uso exclusivo; no revela ni consulta cargas de otras cuentas y no sustituye su registro en SRI. El número orientativo del perfil se sincroniza al añadir/quitar cargas del ejercicio.
 
-Gastos personales netos sin IVA/ICE, únicamente a nombre del titular o cargas registradas, con partidas personales y rubros confirmados. Permite proyección por rubro. Canasta enero 2026 USD 821,80; 7/9/11/14/17/20 canastas según cargas; 100 en el supuesto de discapacidad o enfermedad catastrófica/rara/huérfana; ajuste Galápagos 1,803. Rebaja potencial 18 % del menor entre base personal y límite; rebaja efectiva limitada al impuesto causado general. Los conceptos requieren sus condiciones legales y respaldo.
+Gastos personales netos sin IVA/ICE, únicamente a nombre del titular o cargas registradas, con partidas personales y rubros confirmados. Permite proyección por rubro. Canasta enero 2026 USD 821,80 (2027: provisional con la de 2026 hasta que el INEC publique la de enero); 7/9/11/14/17/20 canastas según cargas; 100 en el supuesto de discapacidad o enfermedad catastrófica/rara/huérfana; ajuste Galápagos 1,803. Rebaja potencial 18 % del menor entre base personal y límite; rebaja efectiva limitada al impuesto causado general. Los conceptos requieren sus condiciones legales y respaldo.
 
 ## Revisión y presentación
 
@@ -46,5 +58,12 @@ ATS: base de trabajo con sustento y pagos, y validación de un XML ATS completo 
 - [Impuesto a la Renta del SRI](https://www.sri.gob.ec/impuesto-renta), base, IESS y ajuste de vencimientos.
 - [Ministerio del Trabajo: SBU 2026](https://www.trabajo.gob.ec/despues-de-casi-una-decada-hay-consenso-gobierno-empleadores-y-trabajadores-acuerdan-fijar-el-salario-basico-unificado-de-2026-en-usd-482-no-hay-imposicion-hay-union/).
 - [Anexos y guías oficiales](https://www.sri.gob.ec/web/intersri/formularios-e-instructivos1), ATS 1.19.0 para septiembre 2026 en adelante y enlace al [esquema descargado](https://descargas.sri.gob.ec/download/anexos/ats/ats.xsd).
+
+## Fuentes 2027 consultadas el 30 de noviembre de 2026
+
+- [Ministerio del Trabajo: SBU 2027 de USD 500](https://www.trabajo.gob.ec/el-gobierno-de-daniel-noboa-acoge-el-pedido-de-los-trabajadores-el-salario-basico-subira-a-usd-500/), Decreto Ejecutivo 538 del 23 de noviembre de 2026, vigente desde el 1 de enero de 2027.
+- [Tablas IR del SRI](https://www.sri.gob.ec/impuesto-renta): a la fecha solo consta la tabla 2026 (NAC-DGERCGC25-00000043). Cargar la de 2027 cuando se publique su resolución.
+- INEC, canasta familiar básica: la de enero de 2027 se publicará en febrero de 2027.
+- Feriados 2027: el calendario anual se confirma por decreto; el usuario registra los observados en Mi RUC.
 
 Migración `PreparacionTributaria`. Pruebas exclusivamente en `facturas_test`, SRI simulado y sin presentación real.

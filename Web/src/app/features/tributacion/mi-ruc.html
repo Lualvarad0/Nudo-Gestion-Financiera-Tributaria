@@ -46,7 +46,8 @@
       ></textarea>
     </label>
     <label class="block"
-      >Feriados nacionales y locales de 2026 y 2027<textarea
+      >Feriados nacionales y locales de {{ ejercicio() }} y {{ ejercicio() + 1
+      }}<textarea
         class="input"
         rows="4"
         formControlName="feriados"
@@ -70,7 +71,7 @@
   </form>
 }
 <section class="card p-5 mt-5">
-  <h2 class="font-semibold">Calendario del ejercicio 2026</h2>
+  <h2 class="font-semibold">Calendario del ejercicio {{ ejercicio() }}</h2>
   <app-error-carga [mensaje]="calendario().error" />
   <div class="overflow-x-auto mt-3">
     <table class="tabla w-full">

@@ -4,7 +4,10 @@
  * Tope = canasta familiar básica de enero del año × número de canastas según cargas familiares
  * (100 canastas si el contribuyente o una carga tiene discapacidad o enfermedad catastrófica, rara o huérfana).
  */
-/** Canasta familiar básica de enero según el INEC (USD). Agregar cada año al publicarse. */
+/**
+ * Canasta familiar básica de enero según el INEC (USD). Agregar cada año al publicarse
+ * (el INEC publica la de enero a inicios de febrero). Mientras falte, el tope es provisional.
+ */
 export const CANASTA_ENERO: Readonly<Record<number, number>> = {
   2026: 821.8,
 };

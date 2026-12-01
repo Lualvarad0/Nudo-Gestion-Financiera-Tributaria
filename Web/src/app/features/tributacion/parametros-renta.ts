@@ -70,6 +70,9 @@ export class ParametrosRentaFormulario extends PaginaContable {
     this.cambiado.emit();
   }
   protected guardar(): void {
-    this.ejecutar(this.api.guardarRenta(2026, this.valores()), 'Valores de renta actualizados.');
+    this.ejecutar(
+      this.api.guardarRenta(this.ejercicio(), this.valores()),
+      'Valores de renta actualizados.',
+    );
   }
 }

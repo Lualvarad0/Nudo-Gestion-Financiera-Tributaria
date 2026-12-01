@@ -16,12 +16,12 @@ import { PaginaContable } from '../contabilidad/pagina-contable';
 export class GastosPersonalesPagina extends PaginaContable {
   private readonly api = inject(TributacionService);
   protected readonly carga = cargar(
-    () => this.recarga(),
+    () => [this.ejercicio(), this.recarga()],
     () =>
       forkJoin({
-        gastos: this.api.gastos(2026),
-        cargas: this.api.cargas(2026),
-        renta: this.api.renta(2026),
+        gastos: this.api.gastos(this.ejercicio()),
+        cargas: this.api.cargas(this.ejercicio()),
+        renta: this.api.renta(this.ejercicio()),
       }),
   );
   protected readonly parametros = computed(() => {
@@ -38,7 +38,7 @@ export class GastosPersonalesPagina extends PaginaContable {
   }
   protected revisar(): void {
     this.ejecutar(
-      this.api.revisar('GastosPersonales', 2026, 1, 12, this.confirmado),
+      this.api.revisar('GastosPersonales', this.ejercicio(), 1, 12, this.confirmado),
       'Anexo personal revisado internamente; presenta y registra su referencia desde Declaraciones.',
     );
   }
@@ -50,6 +50,6 @@ export class GastosPersonalesPagina extends PaginaContable {
       categoria: r.categoria,
       importe: Number(r.proyectado),
     }));
-    this.ejecutar(this.api.guardarRenta(2026, p), 'Proyección actualizada.');
+    this.ejecutar(this.api.guardarRenta(this.ejercicio(), p), 'Proyección actualizada.');
   }
 }

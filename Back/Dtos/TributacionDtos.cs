@@ -3,7 +3,7 @@ using Back.Models;
 using Back.Seguridad;
 namespace Back.Dtos;
 
-public record CargaFamiliarRequest([Range(2026, 2026)] int Anio, [Required, RegularExpression("^[A-Za-z0-9]{5,20}$")] string Identificacion,
+public record CargaFamiliarRequest([Range(2026, 2027)] int Anio, [Required, RegularExpression("^[A-Za-z0-9]{5,20}$")] string Identificacion,
     [Required, TextoPlano, StringLength(200)] string Nombre, [EnumDataType(typeof(ParentescoCarga))] ParentescoCarga Parentesco, DateOnly FechaNacimiento,
     [Range(0, 999999999)] decimal IngresosGravados, bool Discapacidad, bool EnfermedadCatastrofica, bool DependenciaConfirmada);
 public record PerfilObligacionesRequest([EnumDataType(typeof(FrecuenciaObligacion))] FrecuenciaObligacion Iva,
@@ -22,9 +22,9 @@ public record IvaRequest([Range(0, 1)] decimal FactorCredito, [Range(0, 99999999
     [TextoPlano, StringLength(2000)] string SustentoAjustes);
 public record VencimientoTributarioDto(string Obligacion, string Periodo, DateOnly Fecha, string Estado, int? RevisionId);
 public record RubroGastoDto(CategoriaGasto Categoria, decimal Real, decimal Proyectado);
-public record GastosPersonalesDto(int Anio, string Version, int Cargas, decimal Canasta, int Canastas, decimal Tope,
+public record GastosPersonalesDto(int Anio, string Version, int Cargas, decimal Canasta, int Canastas, decimal Tope, bool CanastaProvisional,
     decimal Real, decimal Proyectado, decimal RebajaPotencial, decimal RebajaProyectada, List<RubroGastoDto> Rubros, List<string> Pendientes);
-public record RentaPreparadaDto(int Anio, string Version, RegimenTributario? Regimen, decimal IngresosFacturados,
+public record RentaPreparadaDto(int Anio, string Version, bool TablaProvisional, RegimenTributario? Regimen, decimal IngresosFacturados,
     decimal GastosNegocio, decimal IngresosGeneral, decimal BaseGeneral, decimal IngresosRimpe,
     decimal ImpuestoGeneral, decimal ImpuestoRimpe, decimal Rebaja, decimal Retenciones, decimal Anticipos, decimal Pagar,
     decimal SaldoFavor, GastosPersonalesDto GastosPersonales, RentaRequest Parametros, List<string> Pendientes);
@@ -33,7 +33,7 @@ public record IvaPreparadoDto(int Anio, int Mes, int Meses, string Version, List
     decimal Debito, decimal CreditoElegible, decimal CreditoAplicado, decimal RetencionesRecibidas,
     decimal RetencionesEmitidasIva, decimal RetencionesEmitidasRenta, decimal Pagar, decimal SaldoFavor,
     IvaRequest Parametros, List<string> Pendientes);
-public record RevisarTributoRequest([EnumDataType(typeof(TipoPreparacion))] TipoPreparacion Tipo, [Range(2026, 2026)] int Anio,
+public record RevisarTributoRequest([EnumDataType(typeof(TipoPreparacion))] TipoPreparacion Tipo, [Range(2026, 2027)] int Anio,
     [Range(1, 12)] int Mes, [Range(1, 12)] int Meses, bool Confirmado);
 public record PresentacionManualRequest([Required, TextoPlano, StringLength(150, MinimumLength = 5)] string Referencia, DateOnly Fecha);
 public record RevisionFiscalRequest([EnumDataType(typeof(TratamientoRentaDocumento))] TratamientoRentaDocumento Renta,
